@@ -10,44 +10,6 @@ AIエージェントと人間が、GitHub issueを作業契約として共有し
 
 初回の依頼は[セットアップ](operations-setup.md)にある新規開発・既存導入のプロンプトを使います。作業内容を具体的に指示でき、次に行う作業の判断をAIに任せたいときは「進めてください」と依頼することもできます。準備後の依頼方法やレビューは[運用マニュアル](operations-manual.md)で確認できます。詳しい依頼例は[参考資料](operations-reference.md)、コマンドは[検査ツールの利用詳細](workflow-tools-guide.md)を必要なときに参照します。v2の採用範囲と確認状況は[試用前の確認表](v2-adoption-checklist.md)、再現手順は[隔離した導入・移行例](../examples/v2-adoption/README.md)にあります。
 
-<a id="feature-map"></a>
-
-## 機能構成図
-
-GitHubのIssueに目的・担当・完了条件を、PRに変更と検証結果を残します。この記録を軸に、AIが開発を進め、人間が必要な判断を行います。
-
-```mermaid
-flowchart LR
-  accTitle: AI Driven Development Template v2の機能構成
-  accDescr: GitHubのIssueとPRを軸に、開発と継続、計画と記録、検証とレビューを行う。複数人や複数Issueの調整は必要に応じて追加する。
-
-  hub["GitHubのIssue・PR<br/>目的・担当・成果を共有"]
-  work["開発と継続<br/>調査・設計・実装・PR<br/>作業量の確認・保存・再開"]
-  plan["ルール・計画・記録<br/>適用ルール・計画・状態<br/>要件とテストの対応を検査"]
-  verify["検証とレビュー<br/>テスト・セキュリティ検査<br/>AIレビュー・修正・再検証"]
-  team["複数人・複数Issueの調整<br/>依存・順序・担当・進捗<br/>次の作業候補を提案<br/>必要に応じて追加"]
-
-  hub --- work
-  hub --- plan
-  hub --- verify
-  hub -.- team
-
-  classDef hubStyle fill:#f1f5f9,stroke:#64748b,color:#243447,stroke-width:2px
-  classDef workStyle fill:#e8f5ec,stroke:#28744d,color:#17472f,stroke-width:2px
-  classDef planStyle fill:#fff3d6,stroke:#916000,color:#5a3b00,stroke-width:2px
-  classDef verifyStyle fill:#f0eafa,stroke:#7750a5,color:#493064,stroke-width:2px
-  classDef teamStyle fill:#e8f0fe,stroke:#315da8,color:#163260,stroke-width:2px,stroke-dasharray:5 3
-  class hub hubStyle
-  class work workStyle
-  class plan planStyle
-  class verify verifyStyle
-  class team teamStyle
-```
-
-AIが規約と記録を読み、次の作業を選んで必要な検査を呼び出します。Node.jsの検査ツールは、計画・状態や要件とテストの対応を入力から確かめます。GitHub Actionsは、Issue・PRの記載やテンプレート自身のテスト・セキュリティ検査を実行します。アプリのテストや検査は、そのアプリに合わせて選びます。
-
-単一Issueの運用から始められます。依存する作業や担当の調整が必要になったら、Projectの計画・担当・進捗の仕組みを使います。[導入条件](#現在使える範囲と導入条件) / [担当調整の手順](manual-coordinator.md)
-
 ## 特徴と利点
 
 **GitHubのIssue・PRを使い、AIへの依頼から成果物の確認まで、共通の手順で進められます。**
@@ -84,7 +46,7 @@ AIが規約と記録を読み、次の作業を選んで必要な検査を呼び
 ## 全体像：誰が何をするか
 
 **人間が目的と必要な判断を伝え、AIが記録を確認して次の作業を選び、必要なコードを呼び出して検証するテンプレートです。**
-人間が工程ごとの指示や検査コマンドを覚える負担を減らします。図では、人間を青、AIを緑、ローカルの検査コードを黄、GitHub Actionsを紫、保存する記録を灰色で示しています。矢印のラベルは、依頼・操作・入力・結果の受け渡しを表します。
+人間が工程ごとの指示や検査コマンドを覚える負担を減らします。図では、人間を青、AIを緑、ローカルの検査コードを黄、GitHub Actionsを紫、共有する記録を灰色で示します。
 
 ![人間が目的と判断を伝え、AIが記録を扱い、検査コードとGitHub Actionsから結果を受け取る関係図](../assets/template-guide/responsibility-map.svg)
 
@@ -95,7 +57,7 @@ AIが規約と記録を読み、次の作業を選んで必要な検査を呼び
 | 人間 | 目的・優先順位を決め、必要な設計・担当調整・PRを確認し、承認やマージを判断する |
 | AI | Issue・文書・実際の作業状況から次の作業を選び、調査、Issue発行、文書更新、テスト・実装、検査、記録、PR準備を進める |
 | ローカルの検査コード | AIが用意した元入力を決められた規則で検査し、結果・不足・停止理由・次の候補を返す |
-| GitHub Actions | IssueやPR等のイベントを契機に、契約の必要項目、PRとの関連、テンプレートのテストや保存Issue成果物を検査する |
+| GitHub Actions | IssueやPR等のイベントを契機に、Issue・PRの記載、テンプレートのテスト、保存したIssue成果物、セキュリティを検査する |
 
 AIは自然言語の規約やIssueを読みます。検査コードには、計画・状態・確認記録などをYAML/JSONの元入力として渡します。
 Issue/PRには作業契約・担当・着手・レビューの記録を残し、リポジトリには文書と各Issueの成果物を保存します。全員が手編集する共有Project状態ファイルは作りません。
@@ -105,14 +67,13 @@ Issue/PRには作業契約・担当・着手・レビューの記録を残し、
 初回は[セットアップ](operations-setup.md)の依頼例を使います。AIが必要なIssueの作成や調査、全体要件・アーキテクチャ案の整理を進め、人間は不足情報への回答や必要な承認を行います。
 作業中は具体的な指示で進め方を調整できます。次の作業の判断をAIに任せる場合は、AIが記録から進捗と次に必要な作業を確認します。
 
-![初回の依頼、AIの準備、人間の承認、実装、ローカル検査、実CIの確認、PRレビューを経て、継続依頼に戻る開発フロー](../assets/template-guide/development-flow.svg)
+![AIがIssueと進め方を整理し、必要な承認後に実装・検証する。チームまたは体制不明の場合はDraftのまま担当者に確認し、正式レビューに進む](../assets/template-guide/development-flow.svg)
 
 [図を拡大する](../assets/template-guide/development-flow.svg) / [Mermaidの原本](../assets/template-guide/development-flow.mmd)
 
-図は初回準備から1件のIssueをレビューするまでの代表的な流れです。複数Issueを続けて進める流れは、次の図で説明します。文書のみのIssueや既存構成を継続する場合など、AIはIssueの契約と変更リスクに応じて必要な工程・検査を選びます。
-図のローカル検査はPR前の例です。計画・設計など、各工程の区切りでも必要に応じて実行します。
-「次工程の条件」には、人間の担当者、ready-for-ai、既存作業との競合、依存関係、必要な承認の確認も含みます。検査の成功だけで承認済み・作業完了とは判断しません。
-不足・失敗・未確認事項があれば、その理由を確認して修正や人間への相談に戻ります。PRのCIが未実行の状態も成功として扱いません。
+図は1件のIssueを進める代表例です。AIは担当者・着手条件・依存関係・必要な承認を確認し、変更内容に応じて工程を選びます。実装を含むIssueではテストを先に用意し、必要なセキュリティ検査とAIレビューを行います。必須の検査やレビューが揃わない場合は保留し、修正や人間への確認を行います。
+
+**チーム開発や体制が不明な場合は、Draft PRを用意します。** 現在のIssue担当者が最新の変更を確認し、必要な検証が揃ってから正式レビューへ進めます。1人開発と明示されている場合は、担当者確認と最終レビューをまとめられます。[担当者確認とPRレビュー](operations-manual.md#担当者確認から正式レビューへ進む)
 
 複数人・複数AIでの作業が必要になったら、AIが[担当調整の手順](manual-coordinator.md)から必要な箇所と判断事項を案内します。マージ・本番反映・Releaseは、それぞれの対象と影響を確認して判断します。
 
@@ -120,11 +81,11 @@ Issue/PRには作業契約・担当・着手・レビューの記録を残し、
 
 AIは[継続依頼の手順](development-rules.md#continuation-procedure)に従い、設定・上限・担当Issueを確認し、許可範囲で作業・保存・次候補の確認を行います。人間が毎回、次のIssueを指定する必要はありません。コードは保存設定を検査し、任意の[判断補助](workflow-tools-guide.md#autonomy-budget)で上限や停止条件も判定できます。AIは工程の区切りで実態と結果を確認し、作業・保存・停止へ進みます。残量自動取得・常時監視による強制停止・別AIの自動起動は未実装です。
 
-![人間の継続依頼から、AIが候補と上限を確認し、Issueの作業・保存・再確認を繰り返す。停止条件では保存して報告し、人間は準備されたPRを随時確認する設計](../assets/template-guide/autonomous-flow.svg)
+![継続依頼を受けたAIが記録と上限を確認し、着手できるIssueの作業と保存を繰り返す。着手できないときは作業を区切って報告する](../assets/template-guide/autonomous-flow.svg)
 
 [図を拡大する](../assets/template-guide/autonomous-flow.svg) / [Mermaidの原本](../assets/template-guide/autonomous-flow.mmd)
 
-図の作業・保存・再確認はAIの手順です。利用枠を取得できない環境では残量不明と記録し、件数・時間で区切ります。図で説明する設定・利用枠による自動停止は未実装であり、全環境で停止できる保証を示すものではありません。
+再開時はAIが保存した記録と現在のIssue・PRの状態を照合します。利用枠を取得できない環境では、残量を不明と記録し、件数と時間で区切ります。保存に失敗した場合は、確認できた保存先と残る作業を報告します。
 
 各Issueの作業には、必要なテスト・セキュリティ検査・AIによるレビューを含みます。独立レビューが必要な変更では、実装担当とは別の実行コンテキストのAIが、要件・差分・検証結果を確認します。指摘があれば修正・再検証し、必要な再レビューを行います。必須レビューを実行できない場合は未実施として保留します。人間はその結果を確認し、マージを判断します。
 

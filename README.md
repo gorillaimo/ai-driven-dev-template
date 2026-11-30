@@ -2,7 +2,7 @@
 
 GitHubのIssueとPRを使って、人間とAIが開発を進めるためのテンプレートです。AIが設計・実装・検証・PRの準備を進め、人間が目的を伝え、必要な承認やマージを判断します。作業を具体的に指示することも、「進めてください」と次の作業の選択を任せることもできます。
 
-- 何ができるか、どんな機能があるかを見る。[テンプレートガイドと機能構成図](docs/common/template-guide.md#feature-map)
+- 特徴と開発の流れを確認する。[テンプレートガイド](docs/common/template-guide.md)
 - 新規開発や既存プロジェクトへの導入を始める。[初期セットアップと最初の依頼例](docs/common/operations-setup.md)
 - 普段の依頼、PRレビュー、中断後の再開を確認する。[運用マニュアル](docs/common/operations-manual.md)
 
