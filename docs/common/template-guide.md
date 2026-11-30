@@ -6,9 +6,47 @@ AIエージェントと人間が、GitHub issueを作業契約として共有し
 
 また、要件、設計、API仕様、テスト観点、運用ルールをリポジトリ内のファイルとして管理する **Everything as Code** の考え方に沿っています。AIエージェントは、口頭の指示や暗黙知ではなく、GitHub issue と `docs/` 配下のドキュメントを根拠に作業します。
 
-このファイルは、このテンプレート本体のREADME相当のドキュメントです。`README.md` は、テンプレート利用先プロジェクト用のREADME雛形として扱います。
+このガイドでは、テンプレートの機能と仕組みを紹介します。リポジトリのREADMEには、テンプレートの入口と、利用先でアプリの情報を記入するひな形があります。[README](../../README.md)
 
 初回の依頼は[セットアップ](operations-setup.md)にある新規開発・既存導入のプロンプトを使います。作業内容を具体的に指示でき、次に行う作業の判断をAIに任せたいときは「進めてください」と依頼することもできます。準備後の依頼方法やレビューは[運用マニュアル](operations-manual.md)で確認できます。詳しい依頼例は[参考資料](operations-reference.md)、コマンドは[検査ツールの利用詳細](workflow-tools-guide.md)を必要なときに参照します。v2の採用範囲と確認状況は[試用前の確認表](v2-adoption-checklist.md)、再現手順は[隔離した導入・移行例](../examples/v2-adoption/README.md)にあります。
+
+<a id="feature-map"></a>
+
+## 機能構成図
+
+GitHubのIssueに目的・担当・完了条件を、PRに変更と検証結果を残します。この記録を軸に、AIが開発を進め、人間が必要な判断を行います。
+
+```mermaid
+flowchart LR
+  accTitle: AI Driven Development Template v2の機能構成
+  accDescr: GitHubのIssueとPRを軸に、開発と継続、計画と記録、検証とレビューを行う。複数人や複数Issueの調整は必要に応じて追加する。
+
+  hub["GitHubのIssue・PR<br/>目的・担当・成果を共有"]
+  work["開発と継続<br/>調査・設計・実装・PR<br/>作業量の確認・保存・再開"]
+  plan["ルール・計画・記録<br/>適用ルール・計画・状態<br/>要件とテストの対応を検査"]
+  verify["検証とレビュー<br/>テスト・セキュリティ検査<br/>AIレビュー・修正・再検証"]
+  team["複数人・複数Issueの調整<br/>依存・順序・担当・進捗<br/>次の作業候補を提案<br/>必要に応じて追加"]
+
+  hub --- work
+  hub --- plan
+  hub --- verify
+  hub -.- team
+
+  classDef hubStyle fill:#f1f5f9,stroke:#64748b,color:#243447,stroke-width:2px
+  classDef workStyle fill:#e8f5ec,stroke:#28744d,color:#17472f,stroke-width:2px
+  classDef planStyle fill:#fff3d6,stroke:#916000,color:#5a3b00,stroke-width:2px
+  classDef verifyStyle fill:#f0eafa,stroke:#7750a5,color:#493064,stroke-width:2px
+  classDef teamStyle fill:#e8f0fe,stroke:#315da8,color:#163260,stroke-width:2px,stroke-dasharray:5 3
+  class hub hubStyle
+  class work workStyle
+  class plan planStyle
+  class verify verifyStyle
+  class team teamStyle
+```
+
+AIが規約と記録を読み、次の作業を選んで必要な検査を呼び出します。Node.jsの検査ツールは、計画・状態や要件とテストの対応を入力から確かめます。GitHub Actionsは、Issue・PRの記載やテンプレート自身のテスト・セキュリティ検査を実行します。アプリのテストや検査は、そのアプリに合わせて選びます。
+
+単一Issueの運用から始められます。依存する作業や担当の調整が必要になったら、Projectの計画・担当・進捗の仕組みを使います。[導入条件](#現在使える範囲と導入条件) / [担当調整の手順](manual-coordinator.md)
 
 ## 特徴と利点
 
@@ -173,7 +211,7 @@ template本体のversionと成果物の`schema_version`は独立しており、t
 - `docs/common/rules/legacy/`: 既存2文書を維持するalways-on参照
 - `tools/workflow-rules/`と`tests/workflow-rules/`: オフライン解決・plan投影と回帰テスト
 - `tools/workflow-schema/`: Node.js 22以上を使用する独立した検証用パッケージ
-- `README.md`: 利用先プロジェクト用READMEの雛形
+- `README.md`: テンプレートの入口と利用先プロジェクトのREADMEひな形
 - `VERSION`: template本体の現在の目標version
 - `CHANGELOG.md`: template本体の変更履歴とrelease境界
 - `AGENTS.md`: AIエージェント共通の入口
@@ -307,7 +345,7 @@ AIが読むファイル:
   - GitHub issue作成、PR作成、GitHub Actions確認の手順を、利用する管理ツールとCIの手順へ置き換える。
   - 人間がAIへ依頼するときのプロンプト例を、GitHub issue番号ではなく、チケットIDやファイルパスを渡す形に変更する。
 - `docs/common/template-guide.md`
-  - テンプレート公開元README相当の説明として、GitHub以外の運用を正式に採用する場合は、その前提を追記する。
+  - GitHub以外の運用を正式に採用する場合は、テンプレートの利用方法としてその前提を追記する。
 
 GitHub専用ファイル:
 
