@@ -294,12 +294,12 @@
         "data_types": []
       },
       "opt_ins": [],
-      "input_digest": "bceeadf3b52d244f946fba526333b56bd7771c0c33507ccd6f5002675a5122d8",
+      "input_digest": "20cfb41ba92cce4ea8c4da11a6163d2a6d10fe35d9c481525988abb0e32d4dbf",
       "source_digests": {
         "docs/common/rules/legacy/rule.yaml": "bebcb36dc81b0cff2835d2959b5980ba91d73395ce52bc97525c2dc7ff04b23b",
         "docs/common/rules/legacy/rule.md": "56252e68e6d1dc0eff5da78829bff35f5e9d0dd25ce0cb08f176f1dfad3000ed",
-        "AGENTS.md": "5fc3d71ce04ab468e09ec654c02846bfeae76845fd0226fba4b2fefcc42787d0",
-        "docs/common/development-rules.md": "f9f843ba794f440a7fdf76d41149815805ecf1cb6f992fb9c789de65f1b9f5c9"
+        "AGENTS.md": "438c6f27d8f465a6f8d54e2be371aa3762309559d9f2cefe6a1da729e0f04fc2",
+        "docs/common/development-rules.md": "f2717cad6cda6d46fda08084cbd5df6137ce7aaebe5551d4f832865f860aa1cb"
       },
       "rules": [
         {
