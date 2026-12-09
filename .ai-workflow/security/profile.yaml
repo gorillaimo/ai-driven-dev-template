@@ -1,14 +1,14 @@
 schema_version: 1
 artifact_kind: security-profile
 artifact_id: template-security
-revision: 1
+revision: 2
 repository: gorillaimo/ai-driven-dev-template
 human_owner: gorillaimo
 execution_profile:
   kind: profile
   id: template-security-execution
-  revision: 1
-  digest: 192a12990941f232f6aad40c697179ddeaedc59cf90abae2ba639af306c12192
+  revision: 2
+  digest: 42f2fd2eb41672175883f5bbb0e96dcaee5e2f4610d5f34391e47efb1f243575
   location:
     kind: id
     target: template-security-execution
@@ -20,16 +20,16 @@ languages:
   - python
 required_acs:
   - security-policy
-reviewed_at: 2026-11-04T06:06:16Z
-expires_at: 2026-12-04T06:06:16Z
+reviewed_at: 2026-12-07T10:34:01Z
+expires_at: 2027-01-06T10:34:01Z
 approval_refs:
   - kind: source
-    id: issue-47-approval-record
+    id: issue-97-renewal-approval-record
     revision: 1
-    digest: 22c271ed422b6353e043fcde43ce5aa90c6461a28645e4ec50ee30d09005e50a
+    digest: 23b4eb2563dab6f18c9f4d06c81dcd0683b6110a60e989882d66ae79fe8f5a35
     location:
       kind: url
-      target: https://github.com/gorillaimo/ai-driven-dev-template/issues/47#issuecomment-6623910263
+      target: https://github.com/gorillaimo/ai-driven-dev-template/issues/97#issuecomment-7479254884
 max_age_seconds: 86400
 stop_severities:
   - critical

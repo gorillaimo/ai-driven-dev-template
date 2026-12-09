@@ -159,7 +159,7 @@ body:
         - 再現する範囲: TBD
         - 再現しない範囲: TBD
         - 本番アーキテクチャとの差分: TBD
-        - 要件・設計へ反映すること: TBD
+        - 採用画面の版・記録と要件・設計への反映先: TBD
     validations:
       required: false
   - type: textarea
@@ -178,7 +178,7 @@ body:
     id: acceptance
     attributes:
       label: 受け入れ条件
-      description: 完了判定に使えるチェック可能な条件。
+      description: 完了判定に使えるチェック可能な条件。関連する共通仕様や採用した画面の該当箇所を参照し、確認できる振る舞いを書く。
       placeholder: |
         - [ ] TBD
         - [ ] TBD
@@ -215,7 +215,7 @@ body:
     id: docs
     attributes:
       label: 参照ドキュメント
-      description: AIエージェントが読む、または更新する必要がある既存ドキュメント。
+      description: AIが読む、または更新する文書。関連する共通仕様の節、採用した画面の版と記録への参照を含める。
       placeholder: |
         - docs/system-context.md
         - docs/architecture.md

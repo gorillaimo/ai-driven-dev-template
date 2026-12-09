@@ -4,7 +4,7 @@ profile.yaml / execution-profile.yamlは、テンプレート管理コード自�
 
 GitHub ActionsのSecurity Validationが、固定tool/DB取得→合成入力で実toolの検出能力確認→指定commitの実code/依存検査→終了照合→安全な要約の順で実行します。PR/main/手動と週1回の再確認を別のread-only workflowで行います。既存のオフラインWorkflow Validationは独立して動きます。
 
-現在の設定の期限は2026-12-04 06:06 UTCです。期限やtool/rules/除外/対象を更新する場合は、人間レビューを経た設定PRで変更します。時刻だけを書き換えて再承認や検証を補完しません。
+現在の設定の期限は2027-01-06 10:34:01 UTCです。期限やtool/rules/除外/対象を更新する場合は、人間レビューを経た設定PRで変更します。時刻だけを書き換えて再承認や検証を補完しません。
 
 CIの追跡用Issueは、この検査設定を導入した実Issue #47です。自律開発の担当/claim/工程着手を表すものではありません。将来のGitHub collectorやRunnerの権限確認を代行しません。
 
