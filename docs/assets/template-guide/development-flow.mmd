@@ -16,12 +16,12 @@ config:
 ---
 flowchart TB
   accTitle: v2で1件のIssueを進める流れ
-  accDescr: AIがIssueと進め方を整理し、人間が必要な判断を行う。AIがテスト先行で実装・検証し、PRとCIの結果を確認する。チームや体制不明の場合は、DraftのままIssue担当者が提出を確認する。最終レビューとマージは人間が判断する。
+  accDescr: AIがIssueと進め方を整理し、人間が必要な判断を行う。AIがテスト先行で実装し、検査とAIレビューを行う。その結果をPRにまとめ、CIの結果を確認する。チームや体制不明の場合は、DraftのままIssue担当者が提出を確認する。最終レビューとマージは人間が判断する。
 
   plan["AI<br/>Issueと進め方を整理"]
   approve["人間<br/>必要な判断・承認"]
   work["AI<br/>テスト先行で実装<br/>検査・AIレビュー"]
-  pr["AI<br/>PRを用意しCIを確認"]
+  pr["AI<br/>結果をPRにまとめる<br/>CIを確認"]
   owner["Issue担当者<br/>Draftで提出を確認"]
   review["人間<br/>最終レビュー<br/>マージするか判断"]
 

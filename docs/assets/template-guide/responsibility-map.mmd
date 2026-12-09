@@ -16,10 +16,10 @@ config:
 ---
 flowchart TB
   accTitle: v2の人間・AI・検査の役割
-  accDescr: 人間がAIに目的と判断を伝える。AIはIssue・PRとリポジトリの記録を読み書きし、Node.jsの検査ツールを使う。GitHub Actionsは更新に応じて検査する。
+  accDescr: 人間がAIに目的と判断を伝える。AIはIssue・PRとリポジトリの記録を読み書きし、実装・検査・AIレビューを進める。GitHub Actionsは更新に応じて検査する。
 
   human["人間<br/>目的・承認・マージ"]
-  ai["AI<br/>作業を選び、実行する"]
+  ai["AI<br/>作業を選ぶ<br/>実装・検査・AIレビュー"]
   record["GitHub・リポジトリ<br/>Issue・PR・文書・記録"]
   tools["Node.jsの検査ツール<br/>計画や状態を検査"]
   ci["GitHub Actions<br/>自動検査の結果を表示"]
