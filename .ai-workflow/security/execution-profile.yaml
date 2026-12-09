@@ -1,22 +1,22 @@
 schema_version: 1
 artifact_kind: profile
 artifact_id: template-security-execution
-revision: 1
+revision: 2
 repository: gorillaimo/ai-driven-dev-template
-recorded_at: 2026-11-04T06:06:16Z
+recorded_at: 2026-12-07T10:34:01Z
 recorded_by:
   actor_type: ai_agent
   actor_ref: codex
   on_behalf_of: gorillaimo
-input_digest: b9bc4ec91d5a47c7c45849d934ac7ad50686f056d677f3b71a2025c5dc89f969
+input_digest: 1b5ae22b469adcdf5fb30e3fc6cba98b7243a72bc348a6775d194ea3306f45f0
 evidence_refs:
   - kind: source
-    id: issue-47-approval-record
+    id: issue-97-renewal-approval-record
     revision: 1
-    digest: 22c271ed422b6353e043fcde43ce5aa90c6461a28645e4ec50ee30d09005e50a
+    digest: 23b4eb2563dab6f18c9f4d06c81dcd0683b6110a60e989882d66ae79fe8f5a35
     location:
       kind: url
-      target: https://github.com/gorillaimo/ai-driven-dev-template/issues/47#issuecomment-6623910263
+      target: https://github.com/gorillaimo/ai-driven-dev-template/issues/97#issuecomment-7479254884
 human_owner: gorillaimo
 risk: high
 allowed_stages:
@@ -145,9 +145,9 @@ limits:
     unit: github-actions-job-minutes
 approval_refs:
   - kind: source
-    id: issue-47-approval-record
+    id: issue-97-renewal-approval-record
     revision: 1
-    digest: 22c271ed422b6353e043fcde43ce5aa90c6461a28645e4ec50ee30d09005e50a
+    digest: 23b4eb2563dab6f18c9f4d06c81dcd0683b6110a60e989882d66ae79fe8f5a35
     location:
       kind: url
-      target: https://github.com/gorillaimo/ai-driven-dev-template/issues/47#issuecomment-6623910263
+      target: https://github.com/gorillaimo/ai-driven-dev-template/issues/97#issuecomment-7479254884

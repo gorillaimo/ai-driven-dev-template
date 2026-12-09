@@ -22,7 +22,7 @@
 - 作業の選択・継続を任された場合は、[継続依頼の手順](docs/common/development-rules.md#continuation-procedure)と[設定・停止・再開の設計](docs/common/native-continuation-design.md)を確認し、設定・上限・候補・保存記録を照合してから進める。
 - `docs/system-context.md`: アプリ全体の前提、存在する場合は必ず参照
 - `docs/architecture.md`: 採用アーキテクチャ、技術スタック、デフォルト構成との差分、存在する場合は必ず参照
-- `docs/prototype.md`: プロトタイプの範囲、検証結果、後続issue候補、プロトタイプ関連issueでは必ず参照
+- `docs/prototype.md`: プロトタイプの範囲、合意した画面、仕様への反映先。関連するissueの準備・着手時に必ず参照
 - GitHub issue本文: 対応issueがある場合は必ず参照
 
 ## 作業開始時の確認
@@ -43,8 +43,9 @@
 
 ## 実装前の原則
 
-- STEP 0: `docs/system-context.md` と `docs/architecture.md` を確認する。
-- 任意 STEP 0.5: 営業デモ、要件確認、画面遷移確認、技術検証が必要な場合は `docs/prototype.md` を作成または更新し、プロトタイプの範囲と本番との差分を確認する。
+- STEP 0: `docs/system-context.md` の合意済み共通仕様と参照先、`docs/architecture.md` の技術構成を確認する。
+- 任意 STEP 0.5: デモを使った場合は、合意した仕様・画面を人間と確認し、仕様文書と関連issueに反映する。手順は[開発規約](docs/common/development-rules.md#prototype-handoff)を参照する。
+- issueの準備・着手時は、関連する共通仕様や採用画面を受け入れ条件に結びつける。仕様の不足・矛盾や変更の必要があれば実装前に確認する。
 - STEP 1: `docs/requirements/[issue-number]-[feature].md` を作成または更新する。
 - STEP 2: `docs/design/[issue-number]-[feature].md` を作成または更新する。
 - STEP 3: API変更がある場合は `docs/api/openapi.yaml` を更新する。
