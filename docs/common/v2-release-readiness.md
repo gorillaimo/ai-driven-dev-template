@@ -1,7 +1,7 @@
 # v2公開前の確認資料
 
 **公開前の判断資料です。タグ・Releaseは未作成で、VERSIONは`2.0.0-0.dev.0`のままです。**
-この資料の基準はmain `bf5a40f1ebd38b0965006b9906040b78dfb1f1d6` です。新しいコピーでの導入と段階移行は `91dc223ef77d77d29e512feec5a2164f5a62795d` で確認しました。各検査の実行条件・対象commit・結果は[Issue #91](https://github.com/gorillaimo/ai-driven-dev-template/issues/91)と対応PRで確認できます。
+この資料の基準はmain `680599431deadb67cff9b134d687abc613428a16` です。新しいコピーでの導入と段階移行は `91dc223ef77d77d29e512feec5a2164f5a62795d` で確認しました。各検査の実行条件・対象commit・結果は[Issue #91](https://github.com/gorillaimo/ai-driven-dev-template/issues/91)と対応PRで確認できます。
 
 最初の公開候補は**`v2.0.0-alpha.1`（試用版）を推奨**します。初期の必須機構を一式で試せる状態を公開し、採用先での確認を進めるためです。stableを選ぶ場合は、必須機構に加え、残る条件を利用上許容できることと公開の明示承認が必要です。[既存の公開基準](versioning-policy.md#5-v2系)は変更しません。
 
@@ -52,7 +52,7 @@ AIとGitHub Issues・Pull Requestsを使って開発を進めるテンプレー�
 - 必要なテスト・セキュリティ検査・AIレビューを行い、指摘・修正・再確認の結果をPRの「AIレビューと指摘への対応」欄で確認できます。人間はその結果と残る課題を見てマージを判断します。[PRの読み方](operations-manual.md#pr本文の項目ごとの読み方)
 - 共通仕様を各Issueの受け入れ条件に結びつけ、デモを使った場合は合意した画面の版と採用範囲も本実装に引き継ぎます。[共通仕様とデモの引き継ぎ](operations-manual.md#spec-handoff)
 - 継続作業の上限、途中保存と再開、担当者確認から正式レビューへの手順を用意しています。実行できる範囲は利用環境に応じて確認します。
-- [セットアップ](operations-setup.md)から始め、v1利用中なら[移行ガイド](migration-v1-to-v2.md)で差分と戻し方を確認してください。通常の会話開発に独自RunnerやGitHub Appの一律導入は不要です。Node.jsは管理ツール用で、アプリの言語は限定しません。
+- [テンプレートガイド](template-guide.md)の図で、人間・AI・検査ツールの役割と開発の流れを確認できます。導入は[セットアップ](operations-setup.md)から始め、v1利用中なら[移行ガイド](migration-v1-to-v2.md)を参照してください。通常の会話開発に独自RunnerやGitHub Appの一律導入は不要です。Node.jsは管理ツール用で、アプリの言語は限定しません。
 
 alphaは試用版で、schemaや運用が変更される可能性があります。上記の未提供・未実証範囲と[確認表](v2-adoption-checklist.md)を確認し、採用範囲を決めてください。実験部品の存在やCI成功は、利用先アプリの安全性・無人実行の保証ではありません。
 
