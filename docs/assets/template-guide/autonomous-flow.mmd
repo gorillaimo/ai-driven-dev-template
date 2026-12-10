@@ -1,47 +1,38 @@
 ---
 config:
   theme: base
-  look: classic
-  htmlLabels: false
   fontFamily: Noto Sans CJK JP, sans-serif
-  markdownAutoWrap: false
+  htmlLabels: false
   themeVariables:
-    fontFamily: Noto Sans CJK JP, sans-serif
-    fontSize: 18px
-    edgeLabelBackground: '#ffffff'
+    fontSize: 17px
     lineColor: '#536477'
+    edgeLabelBackground: '#ffffff'
   flowchart:
     htmlLabels: false
     curve: linear
-    wrappingWidth: 420
-    nodeSpacing: 38
-    rankSpacing: 42
-    padding: 16
+    nodeSpacing: 24
+    rankSpacing: 34
+    padding: 12
 ---
 flowchart TB
-  accTitle: 自律実行の作業選択・保存・停止と人間の確認
-  accDescr: 人間の継続依頼からAIが候補と設定・利用枠を確認し、Issueの実装・検証・AIレビュー・修正と保存を繰り返す。必要な独立レビューは実装とは別の実行コンテキストで行う。進められる候補がない場合や上限では保存して報告する。人間は準備されたPRを随時確認し、マージを判断する。設定と利用枠による自動停止は実装予定の設計。
+  accTitle: v2で複数のIssueを続けて進める流れ
+  accDescr: 人間の継続依頼を受け、AIが記録、候補、設定と上限を照合する。着手できるIssueの作業・検査・AIレビューと保存を繰り返す。着手できない場合や停止条件に達した場合は、どこまで保存できたかと残作業を報告する。
 
-  request["人間｜作業の継続を依頼<br/>必要なら設定を指定"]
-  inspect["AI｜候補と上限を確認<br/>担当・承認・依存・設定・利用枠"]
-  proceed{"作業を進められる？"}
-  work["AI｜選んだIssueの作業を進める<br/>実装・検証・AIレビュー・修正"]
-  save[("AIがGitHubへ記録<br/>途中経過・PR・残作業")]
-  report["AI｜保存して停止・報告<br/>上限・進められる候補なし"]
-  review["人間｜成果と未完了を確認<br/>必要な判断・PRレビュー・マージ"]
+  request["人間<br/>「進めてください」"]
+  check["AI<br/>記録・候補・上限を確認"]
+  next{"条件を満たす<br/>作業がある？"}
+  work["AI<br/>Issueごとに作業<br/>検査・AIレビュー"]
+  save["AI<br/>区切りで記録を保存"]
+  report["AI<br/>保存状況を確認<br/>成果・残作業を報告"]
 
-  request --> inspect
-  inspect --> proceed
-  proceed -->|条件を満たす| work
-  work -->|区切りごとに保存| save
-  save -->|次の作業を確認| inspect
-  proceed -->|候補なし・停止条件| report
-  report --> review
-  save -.->|PRを随時確認| review
+  request --> check --> next
+  next -->|進められる| work --> save
+  save -->|再確認| check
+  next -->|候補なし・停止条件| report
 
   classDef human fill:#e8f0fe,stroke:#315da8,color:#163260,stroke-width:2px
   classDef ai fill:#e8f5ec,stroke:#28744d,color:#17472f,stroke-width:2px
-  classDef record fill:#f1f5f9,stroke:#64748b,color:#243447,stroke-width:1.5px
-  class request,review human
-  class inspect,proceed,work,report ai
+  classDef record fill:#f1f5f9,stroke:#64748b,color:#243447,stroke-width:2px
+  class request human
+  class check,next,work,report ai
   class save record
