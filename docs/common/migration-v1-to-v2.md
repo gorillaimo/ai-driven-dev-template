@@ -7,8 +7,7 @@
 ## 1. 現在の注意事項
 
 - v1 stable: `v1.0.0`
-- v2: development line
-- `v2.0.0`stable Release: 未公開
+- v2の参照元は[VERSION](../../VERSION)とcommitで記録する。`alpha`は試用版で、成果物の形式や運用手順が変わる可能性がある。公開済みの版は[GitHub Releases](https://github.com/gorillaimo/ai-driven-dev-template/releases)を参照する。
 - 通常の会話開発と、Issue内部のschema・rule解決・計画/状態・追跡性・Brownfield・Golden・Actionsは利用できる。Projectの台帳・依存/wave・member・手動Coordinator・集約・推薦も必要に応じて採用できる。
 - 検証・レビューの記録検査、実scanner、GitHubの取得・許可操作仲介も部品として提供している。利用先固有の対象・権限・通信・保存先を確認して接続する。
 - Dispatcher、Runner、複数PRの統合検証、次Issueへの継続制御には実験用の部品と合成試験がある。実人間の会話から実モデルを継続実行する接続、実利用量/料金、production Runner採用・無人運転は未完了で、移行だけでは有効化しない。

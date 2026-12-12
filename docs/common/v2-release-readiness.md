@@ -1,9 +1,10 @@
 # v2公開前の確認資料
 
-**公開前の判断資料です。タグ・Releaseは未作成で、VERSIONは`2.0.0-0.dev.0`のままです。**
-この資料の基準はmain `680599431deadb67cff9b134d687abc613428a16` です。新しいコピーでの導入と段階移行は `91dc223ef77d77d29e512feec5a2164f5a62795d` で確認しました。各検査の実行条件・対象commit・結果は[Issue #91](https://github.com/gorillaimo/ai-driven-dev-template/issues/91)と対応PRで確認できます。
+公開前の検討で確認した内容と、試用版の公開文案です。公開済みの版は[GitHub Releases](https://github.com/gorillaimo/ai-driven-dev-template/releases)で確認できます。
 
-最初の公開候補は**`v2.0.0-alpha.1`（試用版）を推奨**します。初期の必須機構を一式で試せる状態を公開し、採用先での確認を進めるためです。stableを選ぶ場合は、必須機構に加え、残る条件を利用上許容できることと公開の明示承認が必要です。[既存の公開基準](versioning-policy.md#5-v2系)は変更しません。
+初回調査の基準はmain `680599431deadb67cff9b134d687abc613428a16` です。新しいコピーでの導入と段階移行は `91dc223ef77d77d29e512feec5a2164f5a62795d` で確認しました。各検査の実行条件・対象commit・結果は[Issue #91](https://github.com/gorillaimo/ai-driven-dev-template/issues/91)と対応PRで確認できます。試用版の版番号・案内と検証結果は[Issue #101](https://github.com/gorillaimo/ai-driven-dev-template/issues/101)と対応PRに記録します。
+
+最初の公開候補は**`v2.0.0-alpha.1`（試用版）**です。初期の機能を一式で試せる状態にし、採用先での確認を進めます。stableの判断には[既存の公開基準](versioning-policy.md#5-v2系)を使用します。
 
 ## 必須範囲の対応
 
@@ -43,7 +44,9 @@
 - Projects/Dispatcher/外部Runnerは必須依存にしません。実験用部品と合成検査は維持し、[#66](https://github.com/gorillaimo/ai-driven-dev-template/issues/66)は保留。production Runner・無人運転は有効化しません。[部品ごとの条件](v2-adoption-checklist.md#optional-components)を参照します。
 - テンプレート自身の検査とアプリのテストは別です。利用先の対象・データ・権限・実行環境に応じた検証が必要です。
 
-## 公開文案：v2.0.0-alpha.1（未公開）
+<a id="alpha-release-notes"></a>
+
+## v2.0.0-alpha.1 の公開文案
 
 AIとGitHub Issues・Pull Requestsを使って開発を進めるテンプレートのv2試用版です。具体的な作業を指示することも、次の作業の選択をAIに任せることもできます。人間は目的・必要な承認・成果物を確認し、マージを判断します。
 
@@ -54,13 +57,13 @@ AIとGitHub Issues・Pull Requestsを使って開発を進めるテンプレー�
 - 継続作業の上限、途中保存と再開、担当者確認から正式レビューへの手順を用意しています。実行できる範囲は利用環境に応じて確認します。
 - [テンプレートガイド](template-guide.md)の図で、人間・AI・検査ツールの役割と開発の流れを確認できます。導入は[セットアップ](operations-setup.md)から始め、v1利用中なら[移行ガイド](migration-v1-to-v2.md)を参照してください。通常の会話開発に独自RunnerやGitHub Appの一律導入は不要です。Node.jsは管理ツール用で、アプリの言語は限定しません。
 
-alphaは試用版で、schemaや運用が変更される可能性があります。上記の未提供・未実証範囲と[確認表](v2-adoption-checklist.md)を確認し、採用範囲を決めてください。実験部品の存在やCI成功は、利用先アプリの安全性・無人実行の保証ではありません。
+alphaは試用版で、成果物の形式や運用が変わる可能性があります。v1から試す場合は、独自ルールと作業履歴を保存し、必要な機能から段階的に導入してください。移行を続けられない場合は、保存した記録から従来のIssue・PR運用へ戻れます。[v1からの移行手順](migration-v1-to-v2.md)
+
+利用枠を取得できない環境では、作業するIssueの件数と時間で区切ります。利用枠の常時監視・強制停止や無人運転は試用範囲外です。実チームでの運用、実サービスでの中断後の復旧、利用先アプリのテストとセキュリティ検査は採用先で確認してください。[試用前の確認表](v2-adoption-checklist.md)
 
 ## 公開までに残る操作
 
-1. 人間がalpha/stable/保留と、公開範囲・残る条件を決める。
-2. 対象versionをVERSION/CHANGELOGへ反映するPRを用意し、Release専用Issueで最終commitを固定する。
-3. 最終commitで必要CI・Golden・移行/fallbackと検査の鮮度を確認し、人間がRelease notesと公開を明示承認する。
+1. 試用版の版番号と変更履歴を反映するPRをレビューする。
+2. マージ後のmainで、公開対象のcommitを確定して記録する。
+3. 最終commitで必要CI・Golden・移行時の復旧手順と検査の鮮度を確認する。GitHub Release用の公開文では、文書への相対リンクを対象commitに固定したURLに置き換え、人間が公開文と公開を明示承認する。
 4. 承認したcommitへのタグとGitHub Releaseを作成し、版・参照先・内容の一致を公開後にも確認する。公開済みタグは移動しない。
-
-今回の資料PRのマージは、上記の公開許可やVERSION変更を意味しません。

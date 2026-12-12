@@ -4,9 +4,11 @@ AI Driven Development Templateの利用者へ影響する変更を記録する�
 
 形式は[Keep a Changelog](https://keepachangelog.com/en/1.1.0/)を参考にし、template release versionは[Semantic Versioning](https://semver.org/)に従う。成果物の`schema_version`、rule version、prompt versionはtemplate release versionとは独立して管理する。
 
-## [Unreleased] - v2 development line
+## Unreleased
 
-- 複数PRの検査計画・隔離Git/固定command実行・証拠失効・元Issueへの修正要求をintegration/v1として追加。保存済み結果からP1へ投影し、安全なIssue要約を専用permitとgithub/v2の別journalで公開する。合成権限と実Git/隔離試験を区別し、実モデル・production Runner・無人運転・自動mergeは有効化しない。
+## 2.0.0-alpha.1
+
+v2の最初の試用版です。通常の会話開発から始め、計画・状態・依存関係などの検査を必要に応じて追加できます。導入方法と既知の制約は[公開文案](docs/common/v2-release-readiness.md#alpha-release-notes)にまとめています。公開済みの版と公開日は[GitHub Releases](https://github.com/gorillaimo/ai-driven-dev-template/releases)で確認できます。
 
 ### Security
 
@@ -14,9 +16,11 @@ AI Driven Development Templateの利用者へ影響する変更を記録する�
 
 ### Added
 
+- READMEにテンプレートの利用案内を追加。テンプレートガイドの図で、人間・AI・検査ツールの役割と、AIレビューから人間のレビューへ進む流れを説明。
+- 複数PRの検査計画・隔離Git/固定command実行・証拠失効・元Issueへの修正要求をintegration/v1として追加。保存済み結果からP1へ投影し、安全なIssue要約を専用permitとgithub/v2の別journalで公開する。合成権限と実Git/隔離試験を区別し、実モデル・production Runner・無人運転・自動mergeは有効化しない。
 - 共通仕様とデモで合意した画面を、関連Issueの受け入れ条件、テスト、PRの画面比較へ引き継ぐ手順を追加。
 - PR本文に「AIレビューと指摘への対応」欄を追加。実施方法と対象commit、指摘ごとの対応、再確認と未対応の内容を確認できる。
-- v2公開前の確認資料とalpha候補向けの公開文案を追加。必須機構・導入/段階移行・既知制約・公開までの人間判断を整理し、通常の会話方式の受入済み範囲を確認表へ反映。VERSION・タグ・Release公開は変更しない。
+- v2公開前の確認資料を追加。必須機構、導入と段階移行、既知の制約、公開手順を整理し、通常の会話で確認済みの範囲を採用確認表へ反映。
 - チーム開発でDraft PRをIssue担当者が確認してから正式レビューへ進める手順を、AGENTS/開発規約・マニュアル・記録/PR様式へ追加。確認対象commitと本人の回答を記録し、head/担当変更時に再確認。明示された1人開発は担当者確認と最終レビューをまとめられる。GitHub側の機械的な強制チェックは追加しない。
 - 上限判定APIを合成入力で実行する例と、複数Issueの継続開発・個別PR・AIレビュー・保存/報告の会話例を追加。確認表と初期導入例に目的別の案内を設け、文書2 Issueの限定した並行開発で確認した範囲と未実証の条件を整理。初期導入例の固定commit・当時の検査範囲は保持。
 - 設定・累積・注入した時計/残量から継続/新規停止/保存優先を返す任意の`decideContinuationBudget`を既存continuation入口へ追加。操作別候補・修正の局所保留、残量の複数枠/鮮度/故障を有限な入力と固定codeで確認。既存P7試験入口で検査し、実残量取得・AI起動・実停止/保存・会話手順への自動接続は行わない。
@@ -82,7 +86,7 @@ AI Driven Development Templateの利用者へ影響する変更を記録する�
 
 ### Important
 
-- `VERSION`は`2.0.0-0.dev.0`だが、v2機構は設計・開発中であり、`v2.0.0`stable Releaseは未公開。
+- alphaの試用結果に応じて、成果物の形式や運用手順が変わる可能性があります。v1からは独自変更と作業履歴を保持し、必要な機能から[段階的に導入](docs/common/migration-v1-to-v2.md)してください。
 - schema v1、template、モジュール式ルール解決libraryは利用可能。計画・状態・再開候補の静的checkerも利用可能。追跡性checkerとBrownfield手順・深度別テンプレートも利用可能。オフラインGolden Testも利用可能。Issue内部ワークフローのGitHub Actions統合も利用可能であり、運用は従来のIssue契約と人間承認を維持する。
 - GitHub Projects、中央Dispatcher、外部Agent Runnerはv2.0.0の必須条件ではなく、運用実績に応じたopt-in候補。
 
@@ -108,5 +112,4 @@ AI Driven Development Templateの利用者へ影響する変更を記録する�
 - Commit: `f343151ef62cdc1d5ec3fe0cb2d3cfea7d4a0921`
 - 位置付け: Issue #8でv2向けadaptive workflow設計を追加する直前の履歴基準。
 
-[Unreleased]: https://github.com/gorillaimo/ai-driven-dev-template/compare/v1.0.0...HEAD
 [1.0.0]: https://github.com/gorillaimo/ai-driven-dev-template/releases/tag/v1.0.0
