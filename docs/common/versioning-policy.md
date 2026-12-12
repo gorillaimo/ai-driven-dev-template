@@ -4,13 +4,10 @@
 
 初期実装の状況とRelease条件の対応は[試用前の確認表](v2-adoption-checklist.md)を参照する。Issue #42の文書・導入確認が完了してもReleaseを自動作成しない。マニュアルをレビューし、残る確認事項について判断した後、対象version/commit・Release notes・公開承認を別Issue/PRで扱う。
 
-## 1. 現在の状態
+## 1. バージョンの確認方法
 
-- 公開済みstable: `v1.0.0`
-- `v1.0.0`のcommit: `f343151ef62cdc1d5ec3fe0cb2d3cfea7d4a0921`
-- `main`の目標version: ルート`VERSION`に記載する`2.0.0-0.dev.0`
-- `main`の状態: v2 development line。stableではない
-- `v2.0.0`stable Release: 未公開
+- 参照中のテンプレートの版はルートの[VERSION](../../VERSION)で確認する。
+- 公開済みの版は[GitHub Releases](https://github.com/gorillaimo/ai-driven-dev-template/releases)と対応するタグで確認する。v1の基準は`v1.0.0`（`f343151ef62cdc1d5ec3fe0cb2d3cfea7d4a0921`）。
 
 Issue #8より前をv1世代、Issue #8以降をv2開発世代として扱う。ただし、世代の境界はIssue番号だけでなく、Git tagとcommitで固定する。
 
@@ -60,7 +57,7 @@ rule version、prompt version、Golden Test fixture version、AI評価設定vers
 | beta / rc | `v2.0.0-beta.1`、`v2.0.0-rc.1` | 移行検証、互換性修正、stable候補。必要な場合だけ使う |
 | stable | `v2.0.0` | release criteriaと移行条件を満たした一般利用版 |
 
-`VERSION`のdevelopment値は公開済みstableを意味しない。`0.dev.0`はSemVerのpre-release順序で`alpha.1`より前になる開発用識別子である。公開済みversionはGit tagとGitHub Releaseで判断する。
+`0.dev.0`はSemVerのpre-release順序で`alpha.1`より前になる開発用識別子である。公開済みの版はGit tagとGitHub Releaseで判断する。
 
 ## 4. v1系
 
