@@ -31,7 +31,7 @@ AIエージェントと人間が、GitHub issueを作業契約として共有し
 
 ## 現在使える範囲と導入条件
 
-現在はv2開発版です。まず通常の会話開発から始め、必要な機能を追加します。
+まず通常の会話開発から始め、必要な機能を追加します。
 
 | 使いたいこと | 現在の範囲 | 用意するもの・読む資料 |
 | :--- | :--- | :--- |
@@ -140,13 +140,12 @@ AIが実際のstep/logを確認し、結果と未検証事項をPRへまとめ�
 
 ## バージョンとリリース
 
-- 公開済みstable: `v1.0.0`
-- `main`: v2開発版。現在の目標versionはルート`VERSION`を参照
+- 手元のテンプレートの版は[VERSION](../../VERSION)、公開済みの版は[GitHub Releases](https://github.com/gorillaimo/ai-driven-dev-template/releases)を参照
 - 変更履歴: [CHANGELOG](../../CHANGELOG.md)
 - Release基準: [バージョン方針](versioning-policy.md)
 - 移行と試用: [移行ガイド](migration-v1-to-v2.md) / [試用前の確認表](v2-adoption-checklist.md)
 
-v1は文書と人間承認を中心に進める運用です。v2には、Issueの計画・状態・再開候補・対応関係や、任意のProject計画・メンバー確認・集約・推薦を検査する機構を追加しています。提供状況と保証範囲は上記の確認表にまとめています。
+v1は文書と人間承認を中心に進める運用です。v2には、Issueの計画・状態・再開候補・対応関係や、任意のProject計画・メンバー確認・集約・推薦を検査する機構を追加しています。`alpha`は試用版で、成果物の形式や運用が変わる可能性があります。提供範囲は上記の確認表にまとめています。
 template本体のversionと成果物の`schema_version`は独立しており、template v2で`schema_version: 1`を使っていても矛盾しません。`VERSION`は利用先アプリのversionとは別です。
 
 ## 目的
