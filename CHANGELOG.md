@@ -6,6 +6,15 @@ AI Driven Development Templateの利用者へ影響する変更を記録する�
 
 ## Unreleased
 
+## 2.0.0-alpha.2
+
+### Changed
+
+- 初回に開発体制が不明ならAIが質問し、回答とPR方針を記録します。1人開発と明示した場合は原則として検証後に通常PRを直接作成します（#104）。
+- 会話での修正依頼も、文書や設定を含め、既存Issueの確認から必要な発行、コミット、push、PR提出まで進めます（#105）。
+
+[更新方法と既知の制約](docs/common/v2-release-readiness.md#alpha-2-release-notes)
+
 ## 2.0.0-alpha.1
 
 v2の最初の試用版です。通常の会話開発から始め、計画・状態・依存関係などの検査を必要に応じて追加できます。導入方法と既知の制約は[公開文案](docs/common/v2-release-readiness.md#alpha-release-notes)にまとめています。公開済みの版と公開日は[GitHub Releases](https://github.com/gorillaimo/ai-driven-dev-template/releases)で確認できます。
