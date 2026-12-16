@@ -11,6 +11,7 @@
 - `docs/common/operations-manual.md`: 人間向けの運用手順
 - `docs/system-context.md`: アプリ全体の前提、存在する場合は必ず参照
 - GitHub issue本文: 対応issueがある場合は必ず参照
+- [開発体制とPR方針](docs/development-team.md)を開始時に確認し、体制が不明なら `AGENTS.md` の手順で質問・記録してください。
 
 ## Claude Code利用時の補足
 
