@@ -50,6 +50,8 @@ v2を試用するときの導入範囲や移行前の確認事項は[試用前�
 
 ## 3. AIに任せること
 
+[AI利用方針](ai-usage-policy.md)に沿って、AIが[利用記録](ai-usage-policy.md#usage-record)をIssue・PRに残します。誤送信や権限逸脱が疑われる場合は、[事故時の初動](ai-usage-policy.md#incident)を優先してください。
+
 文書や設定も含め、修正を依頼すると、AIは[既存Issueの確認からPR提出まで](development-rules.md#request-to-pr)進めます。該当するIssueがなければ変更前に発行し、担当者と着手条件を確認します。質問や提案だけの段階では発行しません。作業範囲を限定したいときは「コミットまで」などと伝えてください。
 
 - 最新の規約・Issue・PR・着手記録を読み、作業の重複や競合を確認する。

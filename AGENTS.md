@@ -4,6 +4,7 @@
 
 ## 最重要ルール
 
+- 作業対象の読取り・送信・操作前に[AI利用方針](docs/common/ai-usage-policy.md)と[利用先の設定](docs/ai-usage.md)を確認する。事故の疑いがあれば該当作業を止め、非公開で報告する。
 - issueを開発の最小単位として扱う。
 - 会話からの修正依頼も、文書・設定を含めて[依頼からPR提出までの手順](docs/common/development-rules.md#request-to-pr)に従う。変更前に既存Issueを確認し、なければ発行する。担当と着手条件を確認し、原則として検証・コミット・push・PR作成まで進める。
 - GitHub issue本文、関連ドキュメント、受け入れ条件を作業契約とする。
