@@ -6,3 +6,11 @@ for(const [name,change]of [['no tests',r=>r.test_count=0],['nonzero exit',r=>r.e
 test('no executor, unknown command and forbidden scope do not run app code',async()=>{for(const change of [s=>s.commandId='unknown',s=>s.scope=['secrets']]){const s=input();change(s);let called=false;await runApplicationVerification(s,{now:()=> '2026-11-04T00:10:00Z',async executeApplication(){called=true;return receipt();}});assert.equal(called,false);}assert.equal((await runApplicationVerification(input())).status,'not_evaluated');});
 test('app execution may finish after the request observation, using the executor completion clock',async()=>{const s=input(),r=receipt();r.started_at='2026-11-04T00:11:00Z';r.finished_at='2026-11-04T00:12:00Z';const out=await runApplicationVerification(s,{now:()=> '2026-11-04T00:13:00Z',async executeApplication(){return r;}});assert.equal(out.status,'passed');assert.equal(out.recorded_at,'2026-11-04T00:13:00Z');});
 test('malformed subject or traversal scope is rejected before an app executor is called',async()=>{for(const change of [s=>s.subject={},s=>s.scope=['src/../secrets']]){const s=input();change(s);let called=false;await assert.doesNotReject(()=>runApplicationVerification(s,{now:()=> '2026-11-04T00:10:00Z',async executeApplication(){called=true;return receipt();}}));assert.equal(called,false);}});
+
+test('application verification allows a Flutter icon inside the approved scope', async () => {
+  const request = {...input(), scope: ['src/Icon-App-20x20@1x.png']};
+  const executor = {now: () => '2026-11-04T00:10:00Z', executeApplication: receipt};
+  assert.equal((await runApplicationVerification(request, executor)).status, 'passed');
+  request.scope = ['src/../Icon-App-20x20@1x.png'];
+  assert.equal((await runApplicationVerification(request, executor)).status, 'not_evaluated');
+});

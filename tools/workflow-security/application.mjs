@@ -5,7 +5,7 @@ export async function runApplicationVerification(input,executor){
  const missing={status:'not_evaluated',code:'application_execution_unavailable'};
  if(inspectJson(input)||!input||Object.keys(input).some(k=>!['executionProfile','subject','checkId','commandId','workspace','scope','observed_at','recorded_by'].includes(k))||!executor?.executeApplication)return missing;
  const {executionProfile:p,subject,checkId,commandId,workspace,scope,observed_at,recorded_by}=input;
- if(!validateExecutionArtifact('profile',p).valid||!validateSecurityArtifact('subject',subject).valid||!validateSecurityArtifact('actor',recorded_by).valid||!matches(subject.profile,p)||!Array.isArray(scope)||!scope.length||scope.some(path=>typeof path!=='string'||!/^(?!.*(?:^|\/)\.{1,2}(?:\/|$))[A-Za-z0-9_.-]+(?:\/[A-Za-z0-9_.-]+)*$/.test(path)||!within(path,p.allowed_paths)||within(path,p.forbidden_paths)))return missing;
+ if(!validateExecutionArtifact('profile',p).valid||!validateSecurityArtifact('subject',subject).valid||!validateSecurityArtifact('actor',recorded_by).valid||!matches(subject.profile,p)||!Array.isArray(scope)||!scope.length||scope.some(path=>typeof path!=='string'||!/^(?!.*(?:^|\/)\.{1,2}(?:\/|$))[A-Za-z0-9_.@-]+(?:\/[A-Za-z0-9_.@-]+)*$/.test(path)||!within(path,p.allowed_paths)||within(path,p.forbidden_paths)))return missing;
  const check=p.checks.find(c=>c.kind==='verification'&&c.check_id===checkId&&c.command_id===commandId),command=p.commands.find(c=>c.command_id===commandId);if(!check||!command)return missing;
  try{
   const receipt=await executor.executeApplication({executable:command.executable,argv:[...command.argv],workspace,shell:false,timeout_seconds:p.limits.call_seconds});

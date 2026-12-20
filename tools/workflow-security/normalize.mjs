@@ -4,6 +4,16 @@ import {hash,catalog,diag,within} from './core.mjs';
 import {planSecurityChecks} from './plan.mjs';
 import {same} from './core.mjs';
 const source=(id,digest)=>({kind:'source',id,revision:1,digest,location:{kind:'id',target:id}});
+// A receipt counts requested files. Verify the actual scan independently.
+function coversTargets(scanned, targets) {
+  if (!Array.isArray(scanned) || !scanned.length || scanned.length !== targets.length) return false;
+  const pending = new Set(targets);
+  for (const path of scanned) {
+    if (typeof path !== 'string' || !pending.delete(path.replace(/^(?:\/src\/|\.\/)/, ''))) return false;
+  }
+  return pending.size === 0;
+}
+
 export function normalizeScanResult(input){
  if(inspectJson(input,15*1024*1024))return {status:'error',diagnostics:[diag('input_invalid')]};
  const {toolId,rawResult,receipt,context}=input;
@@ -29,7 +39,7 @@ export function normalizeScanResult(input){
  if(parsed!==undefined){try{
   if(toolId==='gitleaks'){if(!Array.isArray(parsed))add('evidence_invalid');else for(const row of parsed)finding(row.RuleID,row.File,row.StartLine,'critical');}
   if(toolId==='semgrep'){
-   if(!Array.isArray(parsed.results)||!Array.isArray(parsed.errors)||parsed.errors.length||!Array.isArray(parsed.paths?.scanned)||!parsed.paths.scanned.length||parsed.version!==tool.version)add('evidence_invalid');
+   if(!Array.isArray(parsed.results)||!Array.isArray(parsed.errors)||parsed.errors.length||!coversTargets(parsed.paths?.scanned,selection.targets)||parsed.version!==tool.version)add('evidence_invalid');
    else for(const row of parsed.results)finding(row.check_id,row.path,row.start?.line,row.extra?.metadata?.security_severity??({ERROR:'high',WARNING:'medium',INFO:'low'}[row.extra?.severity]));
   }
   if(toolId==='osv'){

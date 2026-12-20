@@ -1,9 +1,22 @@
-import {commandTemplate} from './commands.mjs';
+import {readFileSync} from 'node:fs';
+import {commandTemplate,scannerArgv} from './commands.mjs';
 import {inspectJson,MAX_RESULT} from './limits.mjs';
 import {validateSecurityArtifact as validate} from './schema.mjs';
 import {validateExecutionArtifact} from 'workflow-execution/schema';
 import {hash,same,catalog as trustedCatalog,within,fresh,matches,diag,maxDiagnostics,finiteTimes} from './core.mjs';
-export function planSecurityChecks(input){
+const verification = JSON.parse(readFileSync(
+  new URL('../../.ai-workflow/schemas/execution/v1/verification.schema.json', import.meta.url), 'utf8'
+)).properties;
+
+// Keep diagnostics out of signed plan data. Only counts and validated IDs reach CI.
+export function verificationLimit(check, scopeCount, argumentCount) {
+  for (const [field, actual] of [['scope', scopeCount], ['argv_redacted', argumentCount]]) {
+    const limit = verification[field].maxItems;
+    if (actual > limit) return {check_id: check.check_id, tool: check.tool_id, field: 'verification.' + field, actual, limit};
+  }
+}
+
+export function planSecurityChecks(input, onLimit){
  const result={schema_version:1,artifact_kind:'security-plan',status:'blocked',input_digest:null,domain:'unknown',inputs:null,checks:[],diagnostics:[]};
  const diagnostics=result.diagnostics,add=(c,i=0)=>diagnostics.push(diag(c,i));
  const bad=inspectJson(input);if(bad){add(bad);return result;}
@@ -39,6 +52,12 @@ export function planSecurityChecks(input){
   if(check.tool_id==='semgrep'&&p.languages.some(f=>!tool.formats.includes(f))) {row.status='not_evaluated';if(check.required)add('unsupported',index);}
   for(const exclusion of check.exclusions)if(!within(exclusion.path,check.targets)||Date.parse(exclusion.expires_at)<=Date.parse(c.evaluated_at)||!exclusion.reason.trim())add('exclusion_invalid',index);
   row.targets=c.targets.filter(t=>within(t.path,check.targets)&&!within(t.path,row.exclusions)&&(check.tool_id==='gitleaks'||check.formats.includes(t.format))).map(t=>t.path);
+  const excess = verificationLimit(row, row.targets.length, scannerArgv(row.tool_id, row.targets).length);
+  if (excess) {
+    onLimit?.(excess);
+    row.status = 'not_evaluated';
+    add('input_limit', index);
+  }
   if(!row.targets.length){row.status='not_evaluated';if(check.required)add('target_missing',index);}
   if(row.targets.some(t=>within(t,e.forbidden_paths)))add('scope_invalid',index);
   if(check.tool_id==='osv')for(const ecosystem of check.formats){const db=dbs.get(ecosystem);if(!db){row.status='not_evaluated';add('database_missing',index);}else if((db.snapshot_kind==='public_snapshot'?db.source!=='https://osv-vulnerabilities.storage.googleapis.com/'+ecosystem+'/all.zip':c.purpose!=='tool_trial'||db.source!=='urn:ai-workflow:synthetic-osv-db')||!fresh(db.checked_at,c.evaluated_at,p.max_age_seconds)||Date.parse(db.fetched_at)>Date.parse(db.checked_at)){row.status='not_evaluated';add('database_stale',index);}}
@@ -46,6 +65,10 @@ export function planSecurityChecks(input){
  if(p.coverage==='all_targets'&&c.targets.some(t=>!result.checks.some(r=>r.status==='ready'&&r.targets.includes(t.path))))add('scope_invalid');
  if(p.required_acs.some(ac=>!covered.has(ac)))add('policy_invalid');
  result.diagnostics=maxDiagnostics(diagnostics);result.status=result.diagnostics.length?'blocked':'pass';
- if(Buffer.byteLength(JSON.stringify(result))>MAX_RESULT)return {...result,status:'blocked',inputs:null,checks:[],diagnostics:[diag('output_limit')]};
+ const planBytes = Buffer.byteLength(JSON.stringify(result));
+ if (planBytes > MAX_RESULT) {
+   onLimit?.({check_id: 'plan', field: 'plan_bytes', actual: planBytes, limit: MAX_RESULT});
+   return {...result,status:'blocked',inputs:null,checks:[],diagnostics:[diag('output_limit')]};
+ }
  return result;
 }
