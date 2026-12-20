@@ -9,6 +9,7 @@ AI Driven Development Templateの利用者へ影響する変更を記録する�
 ### Added
 
 - [AI利用方針](docs/common/ai-usage-policy.md)、利用先の設定ひな形、生成コードの確認観点、Issue・PRでの利用記録と事故時の初動を追加。既存の利用先は `docs/ai-usage.md` がない場合だけ追加し、記入済みの設定を維持してください。
+- 開発体制・Issue発行後の対応・外部AIレビューを初期設定でまとめて確認。既存の回答を引き継ぎ、Issue対応とPRレビューに別々のエージェントを指定できます。
 
 ## 2.0.0-alpha.2
 

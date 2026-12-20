@@ -29,7 +29,7 @@
 
 ## 作業開始時の確認
 
-初期設定・着手・再開時に[開発体制とPR方針](docs/development-team.md)を参照する。開発体制とPRの外部AIレビューの利用有無について、未確認の項目だけを初回に人間へ質問し、[確認と記録の手順](docs/common/development-rules.md#development-team)に従って回答を記録する。
+初期設定・着手・再開時に[開発体制とPR方針](docs/development-team.md)を参照する。開発体制・Issue発行後の対応・PRの外部AIレビューについて、未確認の項目を初回にまとめて人間へ質問し、[確認と記録の手順](docs/common/development-rules.md#development-team)に従って回答を記録する。
 
 対応issueがある場合、AIは実装前に以下を要約すること。
 
