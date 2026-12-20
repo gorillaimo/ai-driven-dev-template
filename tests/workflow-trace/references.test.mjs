@@ -5,6 +5,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {inspectReference} from '../../tools/workflow-trace/references.mjs';
 import {checkTraceability} from '../../tools/workflow-trace/check.mjs';
+import {withExampleRoot} from '../workflow-check/fixtures/example-root.mjs';
 import {fixture} from './fixtures/build.mjs';
 import {has} from './graph.test.mjs';
 test('local file, explicit anchor, JSON Pointer, unknown fragment, path boundary',()=>{
@@ -25,11 +26,11 @@ for(const [name,change,code] of [
  ['URL falsely local',f=>{f.references.find(r=>r.reference.kind==='url').status='local_verified';},'reference_invalid'],
  ['unsafe ref',f=>f.traceability.nodes[0].ref={kind:'file',target:'../secret'},'schema_invalid'],
 ]) test(name,()=>{const f=fixture();change(f);has(checkTraceability(f),code);});
-test('loader reads the full committed fixture and templates without writes',async()=>{
+test('loader reads the committed fixture in isolation and validates templates',async()=>{
  const {loadTraceability}=await import('../../tools/workflow-trace/load.mjs');const {validateArtifact}=await import('../../tools/workflow-trace/check.mjs');const {readLocal,parseYaml}=await import('../../tools/workflow-rules/load.mjs');
  const root=new URL('../../',import.meta.url).pathname;
  const paths={traceability:'tests/workflow-trace/fixtures/traceability.yaml',context:'tests/workflow-trace/fixtures/context.yaml',workflow:{plan:'tests/workflow-trace/fixtures/plan.yaml',state:'tests/workflow-trace/fixtures/state.yaml',context:'tests/workflow-check/fixtures/context.yaml',previous:{plan:'tests/workflow-trace/fixtures/plan.yaml',state:'tests/workflow-trace/fixtures/state.yaml'}}};
- const input=loadTraceability(root,paths,{schema_version:1,risk:'low',areas:[],technologies:[],data_types:[]});assert.equal(checkTraceability(input).status,'pass');
+ const input=withExampleRoot(dir => loadTraceability(dir,paths,{schema_version:1,risk:'low',areas:[],technologies:[],data_types:[]}));assert.equal(checkTraceability(input).status,'pass');
  for(const kind of ['context','result','suppression-scope']) assert.equal(validateArtifact(kind,parseYaml(readLocal(root,'.ai-workflow/templates/trace-checks/v1/'+kind+'.yaml'))),true,kind);
 });
 test('deleted path requires a declared deletion and cannot be called locally verified',()=>{
