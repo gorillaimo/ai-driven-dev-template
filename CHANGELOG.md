@@ -6,10 +6,19 @@ AI Driven Development Templateの利用者へ影響する変更を記録する�
 
 ## Unreleased
 
+## 2.0.0-alpha.3
+
 ### Added
 
 - [AI利用方針](docs/common/ai-usage-policy.md)、利用先の設定ひな形、生成コードの確認観点、Issue・PRでの利用記録と事故時の初動を追加。既存の利用先は `docs/ai-usage.md` がない場合だけ追加し、記入済みの設定を維持してください。
-- 開発体制・Issue発行後の対応・外部AIレビューを初期設定でまとめて確認。既存の回答を引き継ぎ、Issue対応とPRレビューに別々のエージェントを指定できます。
+- 開発体制・Issue発行後の対応・外部AIレビューを初期設定でまとめて確認します。Issue対応とPRレビューには別々のエージェントを指定でき、依頼者・実行先・権限・利用枠の未確認事項をAIが尋ねます（#111、#116、#118）。
+
+### Fixed
+
+- Security Validationの検査結果が保持できる対象数を10,000件、引数数を10,010件に拡張しました。Semgrepの検査済みパスを照合し、Flutter標準の `@` を含むファイル名、上限超過の診断、追加した検査IDのSummary表示に対応します（#110）。
+- `AGENTS.md` や `docs/common/development-rules.md` を編集しても、同梱テストのハッシュ値を手で更新する必要がなくなりました。保存した計画と現在のルールの不一致は引き続き検出します（#113）。
+
+[更新方法と既知の制約](docs/common/v2-release-readiness.md#alpha-3-release-notes)
 
 ## 2.0.0-alpha.2
 
