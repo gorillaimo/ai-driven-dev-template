@@ -186,19 +186,24 @@ node tools/workflow-schema/validate.mjs
 workflow-checkはworkflow-rulesをfile依存で再利用し、rule側もruntime依存を明示しています。
 ruleの計算規則は変更せず、rootにアプリ用package.jsonを追加しません。
 
+同梱の2つの合成例は、テスト専用の一時ディレクトリで固定のサンプル文書を読みます。利用先で `AGENTS.md` や `docs/common/development-rules.md` を編集しても、テスト用の `plan.yaml` のハッシュ値を手で更新する必要はありません。旧版から更新する場合は、両方のテスト、両方の計画と `example-root.mjs` を一緒に取り込んでください。
+
+`withExampleRoot` は同梱例専用です。実作業では実際のリポジトリを読み、保存した計画と現在のルールが合わない場合は差分を確認して計画を見直してください。合成例でも `docs/common/rules/legacy/rule.yaml` と `rule.md` は実ファイルを使うので、変更時には `rule_mismatch` の原因を調べてください。
+
 repository rootから合成例を検査する例:
 
 ```js
+import { withExampleRoot } from './tests/workflow-check/fixtures/example-root.mjs';
 import { loadWorkflow } from './tools/workflow-check/load.mjs';
 import { checkWorkflow } from './tools/workflow-check/check.mjs';
 
-const input = loadWorkflow(process.cwd(), {
+const input = withExampleRoot(root => loadWorkflow(root, {
   plan: 'tests/workflow-check/fixtures/plan.yaml',
   state: 'tests/workflow-check/fixtures/state.yaml',
   context: 'tests/workflow-check/fixtures/context.yaml',
   // 実作業の中断再開ではprevious: {plan: '...', state: '...'}も渡す。
   revisionPlans: [],
-}, { schema_version: 1, risk: 'low', areas: [], technologies: [], data_types: [] }, []);
+}, { schema_version: 1, risk: 'low', areas: [], technologies: [], data_types: [] }, []));
 const result = checkWorkflow(input);
 console.log(result);
 ```
@@ -240,10 +245,11 @@ npm test --prefix tools/workflow-trace
 repository rootで同梱の合成例を読み込む例:
 
 ```js
+import { withExampleRoot } from './tests/workflow-check/fixtures/example-root.mjs';
 import { loadTraceability } from './tools/workflow-trace/load.mjs';
 import { checkTraceability } from './tools/workflow-trace/check.mjs';
 
-const input = loadTraceability(process.cwd(), {
+const input = withExampleRoot(root => loadTraceability(root, {
   traceability: 'tests/workflow-trace/fixtures/traceability.yaml',
   context: 'tests/workflow-trace/fixtures/context.yaml',
   workflow: {
@@ -255,7 +261,7 @@ const input = loadTraceability(process.cwd(), {
       state: 'tests/workflow-trace/fixtures/state.yaml',
     },
   },
-}, { schema_version: 1, risk: 'low', areas: [], technologies: [], data_types: [] });
+}, { schema_version: 1, risk: 'low', areas: [], technologies: [], data_types: [] }));
 const result = checkTraceability(input);
 console.log(result.status, result.diagnostics);
 // result.checksは転記候補。人間の確認後に明示保存する。
