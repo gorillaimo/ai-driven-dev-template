@@ -19,6 +19,8 @@
 | 保存設定と合成した状況を使った上限判定 | [上限判定ツールの実行例](../examples/autonomy-budget/README.md) |
 | 固定した初期版での導入・v1からの段階移行 | [隔離した導入・移行例](../examples/v2-adoption/README.md) |
 
+alpha.2から更新する場合は、[alpha.3の更新と切り戻し](v2-release-readiness.md#alpha-3-upgrade)を確認してください。
+
 ## 証拠の区分
 
 この文書の1267件・7package等の数値は、後半に記載する初期導入の固定記録です。追加した部品と現在の採用条件は、次の一覧を参照してください。現在のcommitごとの検証結果はIssue/PRと実CIに残します。
@@ -116,7 +118,7 @@ P1〜P7は自律開発設計の計画項目IDです。すべてを導入する�
 | v1移行/fallback、互換性・既知制約 | 合成経路を確認し文書化。実案件での採用・妥当性は人間による確認待ち |
 | Security/Privacy/NFR/Resiliencyの未確認事項がstable利用を妨げない | 人間による確認待ち。実際の本人確認・権限・証拠、scope・未push変更・引継ぎ・障害対応、他OSでの動作は、静的な検証だけでは確認できない |
 | マニュアルの使いやすさ、移行結果/fallbackの承認 | 人間による確認待ち。下の観点でレビューする |
-| 対象version/commit・Release notes・公開の明示承認 | 人間による確認待ち。Release専用Issue/PRで判断。現在のVERSIONは開発版のまま |
+| 対象version/commit・Release notes・公開の明示承認 | 人間による確認待ち。Release専用Issue/PRで判断。公開済みの版はGitHub Releases、手元の版はVERSIONを参照 |
 | Projects / Dispatcher / Runner | 任意拡張。Runnerの実験実装（#50）と実運用前検証・採用判定（[#66](https://github.com/gorillaimo/ai-driven-dev-template/issues/66)）を分ける。実験実装をマージしてもproduction・無人実行は未有効。[準備と未採用条件](agent-runner-setup.md)を参照。v2初期範囲の必須条件は変更しない |
 
 ### 人間がマニュアルを見直す観点

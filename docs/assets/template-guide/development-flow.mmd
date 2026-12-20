@@ -16,20 +16,26 @@ config:
 ---
 flowchart TB
   accTitle: v2で1件のIssueを進める流れ
-  accDescr: AIがIssueと進め方を整理し、人間が必要な判断を行う。AIがテスト先行で実装し、検査とAIレビューを行う。その結果をPRにまとめ、CIの結果を確認する。チームや体制不明の場合は、DraftのままIssue担当者が提出を確認する。最終レビューとマージは人間が判断する。
+  accDescr: AIがIssueを整理し、人間の必要な承認を受けて実装・検査・AIレビューを行う。チームや体制不明の場合はDraft PRで担当者の確認を受ける。明示された1人開発では通常PRを作る。外部AIレビューを使う場合は、作業完了と最新コミットのCI成功を確認して依頼する。最終レビューとマージは人間が判断する。
 
   plan["AI<br/>Issueと進め方を整理"]
   approve["人間<br/>必要な判断・承認"]
   work["AI<br/>テスト先行で実装<br/>検査・AIレビュー"]
-  pr["AI<br/>結果をPRにまとめる<br/>CIを確認"]
-  owner["Issue担当者<br/>Draftで提出を確認"]
+  submit["AI<br/>検証結果をPRにまとめる"]
+  draft["チーム・体制不明<br/>Draftで担当者の提出確認"]
+  ready["通常PR<br/>最新の変更でCIを確認"]
+  external["外部AIレビューを依頼<br/>作業完了・全CI成功後"]
   review["人間<br/>最終レビュー<br/>マージするか判断"]
 
-  plan --> approve --> work --> pr
-  pr -->|チーム・体制不明| owner --> review
-  pr -->|明示された1人開発| review
+  plan --> approve --> work --> submit
+  submit --> draft --> ready
+  submit -->|明示された1人開発| ready
+  ready -->|設定あり| external --> review
+  ready -->|設定なし| review
 
   classDef human fill:#e8f0fe,stroke:#315da8,color:#163260,stroke-width:2px
   classDef ai fill:#e8f5ec,stroke:#28744d,color:#17472f,stroke-width:2px
-  class plan,work,pr ai
-  class approve,owner,review human
+  classDef record fill:#f1f5f9,stroke:#64748b,color:#243447,stroke-width:2px
+  class plan,work,submit,external ai
+  class approve,draft,review human
+  class ready record

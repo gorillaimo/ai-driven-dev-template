@@ -6,6 +6,8 @@ GitHubのIssueとPRを使って、人間とAIが開発を進めるためのテ�
 - 新規開発や既存プロジェクトへの導入を始める。[初期セットアップと最初の依頼例](docs/common/operations-setup.md)
 - 普段の依頼、PRレビュー、中断後の再開を確認する。[運用マニュアル](docs/common/operations-manual.md)
 
+初期設定でAIが開発体制、Issue発行後の対応、PRの外部AIレビューのうち未確認の項目を尋ね、回答を [開発体制とPR方針](docs/development-team.md) に記録します。
+
 テンプレート本体のバージョンは[VERSION](VERSION)に記載しています。`alpha`は試用版です。公開済みの版と利用上の注意は[GitHub Releases](https://github.com/gorillaimo/ai-driven-dev-template/releases)で確認できます。
 
 [変更履歴](CHANGELOG.md) / [公開方針](docs/common/versioning-policy.md) / [移行ガイド](docs/common/migration-v1-to-v2.md) / [試用前の確認表](docs/common/v2-adoption-checklist.md)
