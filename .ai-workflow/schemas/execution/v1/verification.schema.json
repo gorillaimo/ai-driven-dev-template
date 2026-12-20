@@ -65,7 +65,7 @@
         "type": "string",
         "maxLength": 2048
       },
-      "maxItems": 256,
+      "maxItems": 10010,
       "minItems": 0
     },
     "environment": {
@@ -124,7 +124,7 @@
       "items": {
         "$ref": "urn:ai-workflow:issue:v1:common#/$defs/filePath"
       },
-      "maxItems": 1000,
+      "maxItems": 10000,
       "minItems": 1
     }
   },

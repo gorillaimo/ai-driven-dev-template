@@ -17,3 +17,52 @@ CIのSummaryは成否と件数・未評価を示します。raw出力はupload�
 この診断はActionsのstepログで確認する参考情報で、security/v1の判定・承認記録ではありません。URL・path・例外本文・環境値・検査原文を含めず、新しいartifact uploadや保存処理は追加しません。cacheやDB/合否結果の再利用、検査回数・取得元/checksum・鮮度条件の変更は行いません。
 
 required checks/branch protection/公開範囲/課金設定は変更しません。Actionsの利用枠は消費します。v2 stable Releaseを作成する設定ではありません。
+
+## 利用先のアプリを検査対象に加える
+
+以下は既存のテンプレート検査を保ったまま、`packages/` にFlutterアプリ、TypeScript API、CDKを置く場合の差分例です。CIが使うのはこのディレクトリの2ファイルです。対象repo・責任者・期限・承認根拠は利用先のものに変更し、検査範囲と実行権限を人間が確認してください。
+
+1. `execution-profile.yaml` の `allowed_paths` にアプリのルートを追加します。既存の許可・禁止パスを確認し、禁止範囲や検査除外を広げません。
+
+   ```diff
+    allowed_paths:
+      - .ai-workflow
+   +  - packages
+   +  - package-lock.json
+   ```
+
+2. `profile.yaml` の既存の各 `checks` に、次の対象を**追記**します。下表は追加分だけを示します。ルートのlockfileがない構成ではその行を省き、別のルートに置いた設定やファイルも両方の設定に反映します。
+
+   | check_id | targets に追加 | 検査範囲 |
+   | --- | --- | --- |
+   | secrets | `packages`, `package-lock.json` | 画像を含む全対象。Flutterの `Icon-App-20x20@1x.png` は改名不要 |
+   | static | `packages` | 現在のSemgrepはJavaScript・TypeScript・Python。DartにはアプリCIで別途 `flutter analyze` と `flutter test` を実施 |
+   | dependencies | `packages`, `package-lock.json` | 現設定はnpmのlockfile。Pubは別途対応するDB取得・検証が必要 |
+   | infrastructure | `packages` | 検出対象のIaC形式がある場合。CDKのTypeScriptはstaticで扱う |
+
+   例として、staticの対象は次のようになります。
+
+   ```yaml
+   targets: [tools, tests, packages]
+   formats: [javascript, typescript, python]
+   ```
+
+3. 両方のrevisionと承認記録を更新します。変更後の実行設定を正規化してダイジェストを求め、`profile.yaml` の `execution_profile` のid・revision・digestを一致させます。以下はリポジトリ直下で依存導入後に行う読取り専用の計算例です。
+
+   ```sh
+   node --input-type=module <<'JS'
+   import {readFileSync} from 'node:fs';
+   import {parseYaml} from './tools/workflow-rules/load.mjs';
+   import {hash} from './tools/workflow-security/core.mjs';
+   const profile = parseYaml(readFileSync('.ai-workflow/security/execution-profile.yaml', 'utf8'));
+   console.log(profile.artifact_id, profile.revision, hash(profile));
+   JS
+   ```
+
+4. [手動検査](../templates/security/v1/README.md)または採用PRのSecurity Validationで、対象commitの計画と結果を照合します。`coverage: all_targets` は各ファイルがどれかの検査に入る条件です。秘密情報検査だけでも満たし得るため、`plan.json` の各検査の `targets` に必要なソースやlockfileがあることも確認します。詳細は保護された環境で確認し、公開ログには貼りません。
+
+### 件数と診断
+
+対象はスナップショット全体で最大10,000件、検査ごとの `verification.scope` は10,000件、`argv_redacted` は固定引数10個を含め最大10,010件です。検査を分割せず、対象と引数の全件を照合します。件数内でも計画1 MiB、通常入力5 MiB、OSの引数長、実行時間などの制限があります。10,000件の実行を保証する値ではありません。
+
+`security_limit` の場合はActionsのログで `check_id`（snapshot・planまたは検査ID）、`field`、`actual`、`limit` を確認してください。検査固有の場合は `tool` も表示します。`source_files` はGitの一覧件数、`plan_bytes` は計画全体のバイト数です。対象を切り捨てたり、検査を省略して通したりしません。Summaryには `secrets-app` など追加した検査IDも表示します。

@@ -19,7 +19,7 @@ export function dockerCreateArgs(request,paths,operationId){
  args.push('--entrypoint','python3',request.image,'/controller/worker.py');return args;
 }
 function safeFile(rootPath,path,maxSize=10*1024*1024){
- if(!/^(?!.*(?:^|\/)\.{1,2}(?:\/|$))[A-Za-z0-9_.-]+(?:\/[A-Za-z0-9_.-]+)*$/.test(path))throw Error('path_invalid');
+ if(!/^(?!.*(?:^|\/)\.{1,2}(?:\/|$))[A-Za-z0-9_.@-]+(?:\/[A-Za-z0-9_.@-]+)*$/.test(path))throw Error('path_invalid');
  let p=realpathSync(rootPath);for(const part of path.split('/')){p=join(p,part);if(lstatSync(p).isSymbolicLink())throw Error('path_invalid');}if(!statSync(p).isFile()||statSync(p).size>maxSize)throw Error('file_invalid');return p;
 }
 function fileHash(path){const h=createHash('sha256'),fd=openSync(path,'r'),buffer=Buffer.alloc(1024*1024);try{let n;while((n=readSync(fd,buffer,0,buffer.length,null)))h.update(buffer.subarray(0,n));return h.digest('hex');}finally{closeSync(fd);}}
