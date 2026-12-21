@@ -29,7 +29,7 @@
 
 ## 作業開始時の確認
 
-初期設定・着手・再開時に[開発体制とPR方針](docs/development-team.md)を参照する。開発体制・Issue発行後の対応・PRの外部AIレビューについて、未確認の項目を初回にまとめて人間へ質問し、[確認と記録の手順](docs/common/development-rules.md#development-team)に従って回答を記録する。連携を利用する場合は、[実行先の確認手順](docs/common/operations-reference.md#ai-connection-identity)に従い、設定や記録で確認できない点をAIから尋ねる。
+初期設定・着手・再開時に[開発体制とPR方針](docs/development-team.md)を参照する。開発体制・Issue発行後の対応・PR上のAIレビューについて、未確認の項目を初回にまとめて人間へ質問し、[確認と記録の手順](docs/common/development-rules.md#development-team)に従って回答を記録する。連携を利用する場合は、[実行先の確認手順](docs/common/operations-reference.md#ai-connection-identity)に従い、設定や記録で確認できない点をAIから尋ねる。
 
 対応issueがある場合、AIは実装前に以下を要約すること。
 
@@ -60,7 +60,7 @@
 
 ## GitHub運用
 
-- PR作成・修正push後は[外部AIレビューの依頼条件](docs/common/operations-reference.md#external-ai-review)を確認する。利用合意があり、作業完了かつ最新headの全CI成功後に限り、依頼済みかを照合してから依頼する。
+- PR作成・修正push後は、記録された方法と[PR上のAIレビューの依頼条件](docs/common/operations-reference.md#external-ai-review)を確認する。利用合意があり、作業完了かつ最新headの全CI成功後に限り、依頼済みかを照合してから依頼する。
 
 - PR本文には対応issueを `Closes #123` の形式で記載する。
 - PRの提出は[担当者確認から正式レビューへの手順](docs/common/development-rules.md#pr-owner-confirmation)に従う。チーム開発・体制不明では担当者確認までDraftを維持し、明示された1人開発では原則として必要な検証後に通常PRを直接作成し、担当者確認と最終レビューをまとめる。
