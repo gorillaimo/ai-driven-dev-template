@@ -6,9 +6,13 @@ AI Driven Development Templateの利用者へ影響する変更を記録する�
 
 ## Unreleased
 
+## 2.0.0-alpha.4
+
 ### Changed
 
-- 「外部AIレビュー」の表現を「PR上のAIレビュー」に揃えました。設定済みのサービスへのPRコメント依頼と、サービス側のイベント起動の違いを案内します。
+- 「外部AIレビュー」の表現を「PR上のAIレビュー」に揃えました。設定済みのサービスへのPRコメント依頼と、サービス側のイベント起動の違いを案内します。AIは既存設定を確認してから、未確認の項目だけを質問します（#123）。
+
+[更新方法](docs/common/v2-release-readiness.md#alpha-4-release-notes)
 
 ## 2.0.0-alpha.3
 
