@@ -6,6 +6,10 @@ AI Driven Development Templateの利用者へ影響する変更を記録する�
 
 ## Unreleased
 
+### Changed
+
+- 「外部AIレビュー」の表現を「PR上のAIレビュー」に揃えました。設定済みのサービスへのPRコメント依頼と、サービス側のイベント起動の違いを案内します。
+
 ## 2.0.0-alpha.3
 
 ### Added
