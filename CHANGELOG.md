@@ -6,6 +6,10 @@ AI Driven Development Templateの利用者へ影響する変更を記録する�
 
 ## Unreleased
 
+### Changed
+
+- 初期設定で全体設計を整理した後、後続Issueの候補・優先順位・依存関係・実施順序をまとめて合意します。AIは合意した範囲のIssueを発行し、参照先と順序を開発計画に記録します。
+
 ## 2.0.0-alpha.4
 
 ### Changed
