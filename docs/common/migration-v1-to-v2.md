@@ -36,7 +36,7 @@ v1運用が要件を満たす場合、移行は必須ではない。
 
 ### 3.2 Brownfield確認
 
-既存projectへ導入する場合は、機能実装と混ぜず調査Issueを作成する。ディレクトリ、技術stack、テスト、CI/CD、API、Auth、Data、Infrastructure、secretの所在、変更禁止領域、後続Issue候補を整理する。値やsecretは成果物へ記録しない。
+既存projectへ導入する場合は、機能実装と混ぜず調査Issueを作成する。ディレクトリ、技術stack、テスト、CI/CD、API、Auth、Data、Infrastructure、secretの所在、変更禁止領域、後続Issue候補を整理する。値やsecretは成果物へ記録しない。調査と全体設計の整理後は、既存の計画・Issueを照合し、追加候補、優先順位、依存関係と実施順序を提示して発行範囲を合意する。[後続Issueの計画手順](development-rules.md#project-issue-plan)
 
 ### 3.3 Backupとfallback
 
