@@ -67,7 +67,24 @@ Issue/PRには作業契約・担当・着手・レビューの記録を残し、
 ## 開発フロー：依頼から次の作業まで
 
 初回は[セットアップ](operations-setup.md)の依頼例を使います。AIは開発体制、Issue発行後の対応、PR上のAIレビューのうち、未確認の項目をまとめて質問します。回答は次回も参照できるよう [開発体制とPR方針](../development-team.md) に記録します。扱える情報や操作の範囲も、[AI利用方針](ai-usage-policy.md)と[利用先の設定](../ai-usage.md)で確認します。
-全体要件と構成を整理した後、AIが後続Issueの候補・優先順位・依存関係をまとめて提示します。合意した範囲のIssueを発行し、順序と参照先を計画に残します。[後続Issueの計画手順](development-rules.md#project-issue-plan)
+### 初期設定で後続Issueを計画する
+
+全体要件と構成を整理した後、AIが後続Issueの候補・優先順位・依存関係をまとめて提示します。人間が順序と発行する範囲を確認し、AIが合意したIssueを発行して計画に参照先を残します。準備のための調査・全体設計Issueは、この計画を作る前に発行できます。[後続Issueの計画手順](development-rules.md#project-issue-plan)
+
+```mermaid
+flowchart TD
+  accTitle: 初期設定から後続Issueを発行するまで
+  accDescr: AIが全体要件と構成を整理し、後続Issueの候補・優先順位・依存関係を提示する。人間と順序・発行範囲を合意した後、AIが合意したIssueを発行して計画を記録する。
+  context["全体要件・構成を整理"]
+  candidates["Issue候補・優先順位・依存を提示"]
+  agreement["人間と実施順序・発行範囲を合意"]
+  record["Issueを発行し、計画に記録"]
+  context --> candidates --> agreement --> record
+```
+
+### 1件のIssueを進める
+
+初期設定後は、開発計画と着手条件を照合して対象Issueを選びます。対象が決まっている単発の修正も、ここから進められます。
 
 作業中は具体的な指示で進め方を調整できます。次の作業の判断をAIに任せる場合は、AIが記録から進捗と次に必要な作業を確認します。
 
@@ -87,7 +104,7 @@ AIレビューの指摘、対応、再確認の結果は、PR本文の「AIレ�
 
 ### 自律実行：作業・保存・再確認を繰り返す
 
-AIは[継続依頼の手順](development-rules.md#continuation-procedure)に従い、設定・上限・担当Issueを確認し、許可範囲で作業・保存・次候補の確認を行います。人間が毎回、次のIssueを指定する必要はありません。コードは保存設定を検査し、任意の[判断補助](workflow-tools-guide.md#autonomy-budget)で上限や停止条件も判定できます。AIは工程の区切りで実態と結果を確認し、作業・保存・停止へ進みます。残量自動取得・常時監視による強制停止・別AIの自動起動は未実装です。
+AIは[継続依頼の手順](development-rules.md#continuation-procedure)に従い、合意済みの開発計画と現在のIssueを照合し、設定・上限・担当Issueを確認して、許可範囲で作業・保存・次候補の確認を行います。人間が毎回、次のIssueを指定する必要はありません。コードは保存設定を検査し、任意の[判断補助](workflow-tools-guide.md#autonomy-budget)で上限や停止条件も判定できます。AIは工程の区切りで実態と結果を確認し、作業・保存・停止へ進みます。残量自動取得・常時監視による強制停止・別AIの自動起動は未実装です。
 
 ![継続依頼を受けたAIが記録と上限を確認し、着手できるIssueの作業・検査・AIレビューと保存を繰り返す。着手できないときは作業を区切って報告する](../assets/template-guide/autonomous-flow.svg)
 
@@ -212,7 +229,7 @@ template本体のversionと成果物の`schema_version`は独立しており、t
 
 `docs/common/adaptive-workflow-design.md`の4.1～4.3が実装済みschemaの契約です。templateは実際のIDや状態へ置換して利用します。形式検証の成功は承認・工程完了・参照先の存在を保証しません。利用・検証コマンドは`docs/common/workflow-tools-guide.md`、移行・fallbackは`docs/common/versioning-policy.md`を参照してください。計画・状態・再開候補の意味検査は第5.4・6.4節のcheckerで提供します。対応表の網羅と参照は第7章の追跡性checkerで検査します。Projectの3成果物の形式はproject-orchestration-design第5.5節を参照してください。依存DAG・wave・改訂の検査は第8.4節のvalidatorで追加利用できます。member/ownership/capacityは第9.4節でsnapshotを追加検査できます。従来のIssueベース運用を維持します。
 
-Issue内部の工程選択と再開はadaptive workflow、プロジェクト全体の開発順序、担当割当、進捗集約、AI主導の次Issue提案はproject orchestrationの責務です。後者の初期標準はIssues-onlyと手動Coordinatorです。
+通常の初期計画はIssueと文書で管理します。Issue内部の工程選択と再開には適応的なワークフローの検査を使えます。依存関係の検査や担当割当・進捗集約が必要な場合は、プロジェクト統制と手動Coordinatorを追加できます。
 
 ## テンプレート本体の運用
 
