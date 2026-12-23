@@ -6,9 +6,15 @@ AI Driven Development Templateの利用者へ影響する変更を記録する�
 
 ## Unreleased
 
+## 2.0.0-alpha.5
+
 ### Changed
 
-- 初期設定で全体設計を整理した後、後続Issueの候補・優先順位・依存関係・実施順序をまとめて合意します。AIは合意した範囲のIssueを発行し、参照先と順序を開発計画に記録します。
+- 初期設定で全体設計を整理した後、後続Issueの候補・優先順位・依存関係・実施順序をまとめて合意します。AIは合意した範囲のIssueを発行し、参照先と順序を開発計画に記録します（#128）。
+
+- テンプレート本体のPRで、最新コミットの全CI成功後にCodexへ日本語でレビューを依頼する手順を記載しました（#130）。
+
+[更新方法](docs/common/v2-release-readiness.md#alpha-5-release-notes)
 
 ## 2.0.0-alpha.4
 
