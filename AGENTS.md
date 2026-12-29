@@ -32,6 +32,8 @@
 
 初期設定・着手・再開時に[開発体制とPR方針](docs/development-team.md)を参照する。開発体制・Issue発行後の対応・PR上のAIレビューについて、未確認の項目を初回にまとめて人間へ質問し、[確認と記録の手順](docs/common/development-rules.md#development-team)に従って回答を記録する。連携を利用する場合は、[実行先の確認手順](docs/common/operations-reference.md#ai-connection-identity)に従い、設定や記録で確認できない点をAIから尋ねる。
 
+テンプレートから作成したリポジトリの初回準備では、最初のPR前に[Security Validationの利用先設定](docs/common/operations-setup.md#security-adoption)を確認する。コピー元用の設定が残っていれば、導入作業として扱い、利用先で承認済みの設定を確認するか、初回の設定PRに含める。
+
 対応issueがある場合、AIは実装前に以下を要約すること。
 
 - issueの目的

@@ -752,7 +752,7 @@ AIは導入対象を確認し、`.github/` 配下の自動化用ファイルも�
 
 `AGENTS.md` はAIエージェント共通の入口です。詳細な規約は `docs/common/development-rules.md` に置き、各AI開発ツール向けの入口ファイルからも `AGENTS.md` を参照させます。
 
-`.github/` 配下のファイルは、GitHub Issue Form、PRテンプレート、issue/PRチェック用のGitHub Actionsです。基本的にはコピー後そのまま利用できます。
+上のコピー一覧にあるIssue Form、PRテンプレート、IssueとPRのチェックは、基本的にコピー後そのまま利用できます。GitHubのテンプレート機能で全体をコピーした場合は、Security Validationの採用設定とテンプレート本体向けの手動実証ワークフローも含まれます。Security Validationは[利用先の設定確認](operations-setup.md#security-adoption)を最初のPR前に行います。手動のGitHub Boundary Trialは、採用する場合に対象リポジトリ・権限・承認を個別に確認します。
 
 ### GitHubを使わない場合
 
@@ -899,7 +899,7 @@ gh repo create [owner]/[repository-name] --private --source=. --remote=origin --
 
 ## セキュリティ検査結果を確認する
 
-GitHubのSecurity Validationで、実施した検査・成否/件数・未評価を確認します。問題があればAIが根拠と対応範囲を調べ、修正後に再検査します。人間は範囲外の修正や例外の判断を行います。詳細は必要時に保護した記録を参照します。
+GitHubのSecurity Validationで、実施した検査・成否/件数・未評価を確認します。`policy_repository_mismatch` は、利用先の採用設定を確認する段階で止まり、スキャンが実行されていない状態です。[利用先の設定手順](../../.ai-workflow/security/README.md#adopt-security-policy)を参照してください。問題があればAIが根拠と対応範囲を調べ、修正後に再検査します。人間は範囲外の修正や例外の判断を行います。詳細は必要時に保護した記録を参照します。
 利用先へはAIが対象に合う設定を準備し、通信・権限・上限・保存先を説明してから接続します。手順と未提供の範囲は[検査ツール](workflow-tools-guide.md#security)を参照してください。
 
 ## GitHub操作境界の接続

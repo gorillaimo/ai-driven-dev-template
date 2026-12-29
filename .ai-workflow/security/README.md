@@ -18,6 +18,17 @@ CIのSummaryは成否と件数・未評価を示します。raw出力はupload�
 
 required checks/branch protection/公開範囲/課金設定は変更しません。Actionsの利用枠は消費します。v2 stable Releaseを作成する設定ではありません。
 
+<a id="adopt-security-policy"></a>
+
+## テンプレートから作成したリポジトリで最初に行うこと
+
+`Validate adopted policy` のログやActionsのエラーに `policy_repository_mismatch` が出た場合は、このリポジトリ向けの設定が残っているかを確認します。この段階で検査は未実施です。最初の設定PRで次を揃えます。
+
+1. `profile.yaml` と `execution-profile.yaml` の `repository` と `human_owner` を利用先に合わせます。検査対象と実行権限を確認し、利用先の人間による承認根拠、レビュー時刻、期限を記録します。
+2. 更新した実行プロファイルの参照（id・revision・digest）を `profile.yaml` と一致させます。計算の例は下の手順を参照してください。
+3. `.github/workflows/security-validation.yml` の走査コマンドに渡す `--issue 47` は、利用先で検査設定を追跡するIssue番号に置き換えます。
+4. 対象コミットでSecurity Validationを実行し、検査結果と対象を確認します。利用先の承認・範囲・期限が揃うまで、コピー元の承認を使って検査済みとして扱うことはできません。
+
 ## 利用先のアプリを検査対象に加える
 
 以下は既存のテンプレート検査を保ったまま、`packages/` にFlutterアプリ、TypeScript API、CDKを置く場合の差分例です。CIが使うのはこのディレクトリの2ファイルです。対象repo・責任者・期限・承認根拠は利用先のものに変更し、検査範囲と実行権限を人間が確認してください。
