@@ -6,9 +6,13 @@ AI Driven Development Templateの利用者へ影響する変更を記録する�
 
 ## Unreleased
 
+## 2.0.0-alpha.6
+
 ### Fixed
 
-- テンプレートからの初期導入でSecurity Validationの利用先設定を最初のPR前に確認し、実行先が一致しない場合はCIに確認箇所を表示します。
+- テンプレートからの初期導入でSecurity Validationの利用先設定を最初のPR前に確認し、実行先が一致しない場合はCIに `policy_repository_mismatch` と確認箇所を表示します（#135）。
+
+[更新方法](docs/common/v2-release-readiness.md#alpha-6-release-notes)
 
 ## 2.0.0-alpha.5
 
