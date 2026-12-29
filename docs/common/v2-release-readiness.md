@@ -19,6 +19,20 @@
 - **切り戻し**　更新前の記録を保存し、更新で取り込んだ文書の差分だけを戻します。
 - **既知の制約**　AI向けの手順です。記録や提出を強制する仕組みはありません。GitHubへの操作には権限が必要です。alpha.1の試用上の制約も引き続き適用されます。
 
+<a id="alpha-6-release-notes"></a>
+
+## v2.0.0-alpha.6 の公開文案
+
+テンプレートからリポジトリを作成したときに引き継がれるSecurity Validationの設定を、初期セットアップで確認します。AIは初回PRの前に、実行先、検査プロファイル、承認・期限、追跡Issueを確認します。コピー元向けの設定が残っていれば、初回の設定PRで利用先に合わせます。[初期セットアップ](operations-setup.md#security-adoption)
+
+実行先とプロファイルのリポジトリ名が一致しない場合、CIはスキャン前に停止し、`policy_repository_mismatch` と設定手順を表示します。失敗時の終了状態と、承認・期限・参照の検査条件は従来どおりです。[利用先の設定手順](../../.ai-workflow/security/README.md#adopt-security-policy)
+
+### alpha.5からの更新と切り戻し
+
+- 更新PRで、初期設定と運用の文書、`tools/workflow-security/admission.mjs` と関連する回帰テストを取り込みます。[変更内容](https://github.com/gorillaimo/ai-driven-dev-template/pull/136)
+- 利用先で確認・承認済みのセキュリティプロファイルとCIの追跡Issueを保持します。コピー元向けの設定が残る場合は、設定手順に沿って利用先の承認と検査範囲を確認してから反映します。
+- 最新コミットのSecurity Validationで、対象と検査結果を確認します。切り戻す場合は更新PRの差分を戻し、新しく記録した承認や利用先の設定は保存します。
+
 <a id="alpha-5-release-notes"></a>
 
 ## v2.0.0-alpha.5 の公開文案
